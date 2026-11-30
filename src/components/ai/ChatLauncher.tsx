@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import ChatPanel from "./ChatPanel";
+import type { Lang } from "./receptionist";
 import type { ChatState } from "./useChat";
 
-export default function ChatLauncher({ chat }: { chat: ChatState }) {
+export default function ChatLauncher({ chat, lang = "en" }: { chat: ChatState; lang?: Lang }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -16,7 +17,7 @@ export default function ChatLauncher({ chat }: { chat: ChatState }) {
     <div className="pointer-events-none fixed bottom-4 right-4 z-50 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-3">
       {open && (
         <div id="floating-chat" role="dialog" aria-label="Chat with NexBuild receptionist" className="pointer-events-auto w-[22rem] max-w-full">
-          <ChatPanel chat={chat} compact onClose={() => setOpen(false)} />
+          <ChatPanel chat={chat} lang={lang} compact onClose={() => setOpen(false)} />
         </div>
       )}
       <button

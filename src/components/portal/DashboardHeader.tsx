@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Brand from "./Brand";
@@ -6,7 +7,7 @@ import Brand from "./Brand";
 type L = { label: string; href: string };
 
 /** App-style header that honours the shared header test contract. */
-export default function DashboardHeader({ project, links, onLogout }: { project: string; links: L[]; onLogout: () => void }) {
+export default function DashboardHeader({ project, links, onLogout, tools }: { project: string; links: L[]; onLogout: () => void; tools?: ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -26,7 +27,8 @@ export default function DashboardHeader({ project, links, onLogout }: { project:
             Project: <span className="text-fg">{project}</span>
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
+          {tools}
           <nav aria-label="Primary" data-testid="desktop-nav" className="hidden items-center gap-6 md:flex">
             {links.map((l) => (
               <Link key={l.label} href={l.href} className={cls}>{l.label}</Link>

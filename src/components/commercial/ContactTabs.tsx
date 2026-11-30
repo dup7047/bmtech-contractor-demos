@@ -5,21 +5,36 @@ import SimulatedBadge from "@/components/shared/SimulatedBadge";
 type Field = { name: string; label: string; type?: "text" | "email" | "tel" | "textarea" | "select" | "number"; required?: boolean; options?: string[]; wide?: boolean };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function SimForm({ name, fields, submit, success, intro }: { name: string; fields: Field[]; submit: string; success: string; intro: string }) {
+function makeRegId() {
+  const n = Math.floor(1000 + Math.random() * 9000);
+  return `IL-SUB-2026-${n}`;
+}
+
+function SimForm({
+  name, fields, submit, success, intro, withRegistrationId,
+}: {
+  name: string; fields: Field[]; submit: string; success: string; intro: string; withRegistrationId?: boolean;
+}) {
   const uid = useId();
   const [values, setValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
+  const [regId, setRegId] = useState("");
 
   if (done) {
     return (
       <div role="status" data-testid={`${name}-success`} className="rounded-lg border border-accent bg-bg p-6">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <h3 className="font-display text-xl font-semibold">Submission received</h3>
           <SimulatedBadge />
         </div>
         <p className="mt-2 text-muted">{success}</p>
-        <button type="button" className="mt-4 text-sm font-semibold text-accent underline underline-offset-4" onClick={() => { setDone(false); setValues({}); setErrors({}); }}>
+        {regId && (
+          <p className="mt-3 font-display text-sm font-semibold tracking-wider text-accent">
+            Registration ID: <span data-testid="registration-id">{regId}</span>
+          </p>
+        )}
+        <button type="button" className="mt-4 text-sm font-semibold text-accent underline underline-offset-4" onClick={() => { setDone(false); setValues({}); setErrors({}); setRegId(""); }}>
           Submit another
         </button>
       </div>
@@ -48,7 +63,10 @@ function SimForm({ name, fields, submit, success, intro }: { name: string; field
         setErrors(e);
         const first = Object.keys(e)[0];
         if (first) document.getElementById(`${uid}-${first}`)?.focus();
-        else setDone(true);
+        else {
+          if (withRegistrationId) setRegId(makeRegId());
+          setDone(true);
+        }
       }}
     >
       <p className="mb-5 flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -95,13 +113,17 @@ function SimForm({ name, fields, submit, success, intro }: { name: string; field
   );
 }
 
+const SHOP = ["Union", "Open shop", "Both / mixed"];
+const CERT = ["None", "MBE", "WBE", "MBE/WBE", "DBE", "SDVOSB"];
+const GL = ["$1 million", "$2 million", "$5 million", "$10 million+"];
+
 export default function ContactTabs({ projectTypes, budgets, trades }: { projectTypes: string[]; budgets: string[]; trades: string[] }) {
   const uid = useId();
   const [tab, setTab] = useState<"rfp" | "sub">("rfp");
   const refs = [useRef<HTMLButtonElement>(null), useRef<HTMLButtonElement>(null)];
   const tabs = [
     { key: "rfp" as const, label: "Request a proposal" },
-    { key: "sub" as const, label: "Subcontractor prequalification" },
+    { key: "sub" as const, label: "Subcontractor registration" },
   ];
   const onKey = (e: React.KeyboardEvent, i: number) => {
     let n = i;
@@ -163,19 +185,22 @@ export default function ContactTabs({ projectTypes, budgets, trades }: { project
         {tab === "sub" && (
           <SimForm
             name="sub"
+            withRegistrationId
             intro="Register your firm for Ironline's approved subcontractor list."
-            submit="Submit prequalification"
-            success="Thank you. In a real deployment our subcontractor manager would review your safety and insurance documents. This is a demo, so nothing was sent."
+            submit="Submit registration"
+            success="Thank you. Your registration has been recorded. In a real deployment our subcontractor manager would review your safety and insurance documents. This is a demo, so nothing was sent."
             fields={[
               { name: "company", label: "Company name", required: true },
+              { name: "trade", label: "Primary trade", type: "select", options: trades, required: true },
+              { name: "license", label: "License #", required: true },
+              { name: "insurance", label: "Insurance (GL limit)", type: "select", options: GL, required: true },
+              { name: "emr", label: "Current EMR", type: "number", required: true },
+              { name: "shop", label: "Union / open shop", type: "select", options: SHOP, required: true },
+              { name: "cert", label: "MBE/WBE status", type: "select", options: CERT, required: true },
+              { name: "bonding", label: "Bonding capacity (USD)", type: "text", required: true },
               { name: "contact", label: "Contact name", required: true },
               { name: "email", label: "Email", type: "email", required: true },
               { name: "phone", label: "Phone", type: "tel", required: true },
-              { name: "trade", label: "Primary trade", type: "select", options: trades, required: true },
-              { name: "emr", label: "Current EMR", type: "number", required: true },
-              { name: "bonding", label: "Bonding capacity (USD)", type: "text", required: true },
-              { name: "years", label: "Years in business", type: "number", required: true },
-              { name: "refs", label: "Recent comparable projects", type: "textarea" },
             ]}
           />
         )}

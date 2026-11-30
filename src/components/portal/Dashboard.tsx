@@ -2,10 +2,11 @@
 import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import SimulatedBadge from "@/components/shared/SimulatedBadge";
 import data from "@/data/portal.json";
 import DashboardHeader from "./DashboardHeader";
+import Notifications, { type Notice } from "./Notifications";
 
 const KEY = "fs-demo-auth";
 const money = (n: number) => "$" + n.toLocaleString("en-US");
@@ -48,6 +49,9 @@ export default function Dashboard() {
   const [photo, setPhoto] = useState(data.photos.length - 1);
   const [downloaded, setDownloaded] = useState<string[]>([]);
   const [toast, setToast] = useState("");
+  const [notes, setNotes] = useState<Notice[]>(data.notifications);
+  const [docs, setDocs] = useState(data.documents.map((d) => ({ ...d, sharedByYou: false })));
+  const idRef = useRef(100);
 
   useEffect(() => {
     if (sessionStorage.getItem(KEY) !== "1") router.replace("/portal/login");
@@ -67,13 +71,31 @@ export default function Dashboard() {
     return <p role="status" className="p-10 text-center font-display text-xl tracking-wider text-muted">Checking access…</p>;
   }
 
+  const pushNote = (title: string, body: string) => {
+    const id = `n-${idRef.current++}`;
+    setNotes((ns) => [{ id, title, body, time: "Just now", unread: true }, ...ns]);
+  };
   const decide = (id: string, status: "Approved" | "Declined") => {
     setOrders((os) => os.map((o) => (o.id === id ? { ...o, status } : o)));
     setToast(`Change order ${id} ${status.toLowerCase()}.`);
+    pushNote(`Change order ${id} ${status.toLowerCase()}`, `You ${status.toLowerCase()} ${id}. The project team has been notified (simulated).`);
   };
   const pay = (id: string) => {
     setInvoices((is) => is.map((i) => (i.id === id ? { ...i, status: "Paid" } : i)));
     setToast(`Invoice ${id} paid (simulated, no payment taken).`);
+    pushNote(`Invoice ${id} paid`, `Payment for ${id} was recorded. No real payment was taken.`);
+  };
+  const shareFile = (files: FileList | null) => {
+    const f = files?.[0];
+    if (!f) return;
+    const ext = (f.name.split(".").pop() || "FILE").toUpperCase();
+    const size = f.size < 1024 * 1024 ? `${Math.max(1, Math.round(f.size / 1024))} KB` : `${(f.size / (1024 * 1024)).toFixed(1)} MB`;
+    setDocs((ds) => [{ name: f.name, type: ext, size, date: "just now", sharedByYou: true }, ...ds]);
+    setToast(`“${f.name}” added to documents (simulated, nothing was uploaded).`);
+  };
+  const shareLink = (name: string) => {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    setToast(`Share link copied: https://portal.forgesteel.test/d/${slug} (simulated, nothing was copied).`);
   };
   const paidTotal = invoices.filter((i) => i.status === "Paid").reduce((a, i) => a + i.amount, 0);
   const outstanding = invoices.filter((i) => i.status !== "Paid").reduce((a, i) => a + i.amount, 0);
@@ -92,6 +114,13 @@ export default function Dashboard() {
         project={p.name}
         links={[{ label: "Project site", href: "/portal" }, { label: "Overview", href: "#overview" }, { label: "Invoices", href: "#invoices" }]}
         onLogout={logout}
+        tools={
+          <Notifications
+            items={notes}
+            onRead={(id) => setNotes((ns) => ns.map((n) => (n.id === id ? { ...n, unread: false } : n)))}
+            onReadAll={() => setNotes((ns) => ns.map((n) => ({ ...n, unread: false })))}
+          />
+        }
       />
       <nav aria-label="Dashboard sections" data-testid="section-nav" className="sticky top-0 z-30 border-b-2 border-border bg-surface">
         <ul className="scrollbar-thin relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 sm:px-6">
@@ -202,19 +231,35 @@ export default function Dashboard() {
         </Panel>
 
         <Panel id="documents" title="Documents" badge>
-          <ul className="card divide-y-2 divide-border">
-            {data.documents.map((d) => {
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <label className="btn btn-ghost btn-sm cursor-pointer">
+              Share a document
+              <input data-testid="share-document" type="file" className="sr-only" onChange={(e) => { shareFile(e.target.files); e.target.value = ""; }} />
+            </label>
+            <SimulatedBadge label="Simulated, nothing is uploaded" />
+          </div>
+          <ul className="card divide-y-2 divide-border" data-testid="documents-list">
+            {docs.map((d) => {
               const done = downloaded.includes(d.name);
               return (
-                <li key={d.name} className="flex flex-wrap items-center justify-between gap-3 p-4">
+                <li key={d.name} className="flex flex-wrap items-center justify-between gap-3 p-4" data-testid={d.sharedByYou ? "shared-doc" : undefined}>
                   <div className="min-w-0">
                     <p className="break-words font-medium">{d.name}</p>
-                    <p className="text-sm text-muted">{d.type} · {d.size} · {d.date}</p>
+                    <p className="text-sm text-muted">
+                      {d.type} · {d.size} · {d.date}
+                      {d.sharedByYou && <span> · Shared by you · just now</span>}
+                    </p>
                   </div>
-                  <button type="button" className="btn btn-ghost btn-sm" aria-label={`Download ${d.name}`}
-                    onClick={() => { setDownloaded((x) => [...x, d.name]); setToast(`Download of “${d.name}” simulated, no file was created.`); }}>
-                    {done ? "Downloaded ✓" : "Download"}
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button type="button" className="btn btn-ghost btn-sm" aria-label={`Share ${d.name}`}
+                      onClick={() => shareLink(d.name)}>
+                      Share
+                    </button>
+                    <button type="button" className="btn btn-ghost btn-sm" aria-label={`Download ${d.name}`}
+                      onClick={() => { setDownloaded((x) => [...x, d.name]); setToast(`Download of “${d.name}” simulated, no file was created.`); }}>
+                      {done ? "Downloaded ✓" : "Download"}
+                    </button>
+                  </div>
                 </li>
               );
             })}

@@ -2,32 +2,183 @@
   "brand": "Maison Atelier Renovations",
   "tagline": "Luxury architectural renovation",
   "nav": [
-    { "label": "Transformations", "href": "/luxury#before-after" },
-    { "label": "Showcase", "href": "/luxury#showcase" },
-    { "label": "Estimator", "href": "/luxury#estimator" },
-    { "label": "Consultation", "href": "/luxury#consultation" },
-    { "label": "Inquire", "href": "/luxury#inquiry" },
-    { "label": "Reviews", "href": "/luxury#reviews" }
+    {
+      "label": "Transformations",
+      "href": "/luxury#before-after"
+    },
+    {
+      "label": "Showcase",
+      "href": "/luxury#showcase"
+    },
+    {
+      "label": "Estimator",
+      "href": "/luxury#estimator"
+    },
+    {
+      "label": "Consultation",
+      "href": "/luxury#consultation"
+    },
+    {
+      "label": "Inquire",
+      "href": "/luxury#inquiry"
+    },
+    {
+      "label": "Reviews",
+      "href": "/luxury#reviews"
+    }
   ],
   "pairs": [
-    { "id": "kitchen", "label": "Kitchen", "before": "/img/luxury/kitchen-before.jpg", "after": "/img/luxury/kitchen-after.jpg", "beforeAlt": "Dated kitchen with worn cabinetry and dim lighting before renovation", "afterAlt": "Renovated kitchen with refined cabinetry, stone surfaces and warm lighting", "caption": "Hawthorne Residence, a 1920s kitchen reimagined in walnut and honed marble." },
-    { "id": "bath", "label": "Bathroom", "before": "/img/luxury/bath-before.jpg", "after": "/img/luxury/bath-after.jpg", "beforeAlt": "Outdated bathroom with tired fixtures before renovation", "afterAlt": "Renovated spa-style bathroom with stone finishes and soft light", "caption": "Linden Court, a primary bath transformed into a quiet, stone-clad retreat." }
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "before": "/img/luxury/kitchen-before.jpg",
+      "after": "/img/luxury/kitchen-after.jpg",
+      "beforeAlt": "Dated kitchen with worn cabinetry and dim lighting before renovation",
+      "afterAlt": "Renovated kitchen with refined cabinetry, stone surfaces and warm lighting",
+      "caption": "Hawthorne Residence, a 1920s kitchen reimagined in walnut and honed marble."
+    },
+    {
+      "id": "bath",
+      "label": "Bathroom",
+      "before": "/img/luxury/bath-before.jpg",
+      "after": "/img/luxury/bath-after.jpg",
+      "beforeAlt": "Outdated bathroom with tired fixtures before renovation",
+      "afterAlt": "Renovated spa-style bathroom with stone finishes and soft light",
+      "caption": "Linden Court, a primary bath transformed into a quiet, stone-clad retreat."
+    }
   ],
   "showcase": [
-    { "id": "kitchen", "eyebrow": "The Kitchen", "title": "Where craft meets the everyday ritual", "body": "Bespoke joinery, book-matched stone and layered lighting, planned around the way you actually cook and gather.", "points": ["Custom walnut and lacquer cabinetry", "Honed marble and quartzite surfaces", "Integrated appliances and concealed storage"], "image": "/img/luxury/kitchen-after.jpg", "alt": "Finished luxury kitchen with custom cabinetry and stone countertops", "flip": false },
-    { "id": "bathroom", "eyebrow": "The Bathroom", "title": "A private retreat, composed in stone", "body": "Heated floors, frameless glass and sculptural fixtures create a calm, hotel-grade sanctuary at home.", "points": ["Radiant heated stone floors", "Frameless glass wet rooms", "Statement freestanding tubs and brassware"], "image": "/img/luxury/bath-after.jpg", "alt": "Finished spa-style bathroom with stone walls and elegant fixtures", "flip": true }
+    {
+      "id": "kitchen",
+      "eyebrow": "The Kitchen",
+      "title": "Where craft meets the everyday ritual",
+      "body": "Bespoke joinery, book-matched stone and layered lighting, planned around the way you actually cook and gather.",
+      "points": [
+        "Custom walnut and lacquer cabinetry",
+        "Honed marble and quartzite surfaces",
+        "Integrated appliances and concealed storage"
+      ],
+      "image": "/img/luxury/kitchen-after.jpg",
+      "alt": "Finished luxury kitchen with custom cabinetry and stone countertops",
+      "flip": false
+    },
+    {
+      "id": "bathroom",
+      "eyebrow": "The Bathroom",
+      "title": "A private retreat, composed in stone",
+      "body": "Heated floors, frameless glass and sculptural fixtures create a calm, hotel-grade sanctuary at home.",
+      "points": [
+        "Radiant heated stone floors",
+        "Frameless glass wet rooms",
+        "Statement freestanding tubs and brassware"
+      ],
+      "image": "/img/luxury/bath-after.jpg",
+      "alt": "Finished spa-style bathroom with stone walls and elegant fixtures",
+      "flip": true
+    }
   ],
   "reviews": [
-    { "quote": "They treated our home like a gallery commission. Every detail, from the shadow gaps to the brass, was considered.", "name": "Eleanor V.", "role": "Hawthorne Residence", "rating": 5 },
-    { "quote": "Calm, precise and always ahead of schedule. The kitchen is the room we now live in.", "name": "Marcus & Aiko T.", "role": "Kitchen renovation", "rating": 5 },
-    { "quote": "Our bathroom feels like a boutique hotel. The team's taste and discipline were remarkable.", "name": "Priya S.", "role": "Linden Court", "rating": 5 },
-    { "quote": "A rare studio that is both beautiful in its design and rigorous on site. Highly recommended.", "name": "Jonathan R.", "role": "Whole-floor renovation", "rating": 4 }
+    {
+      "quote": "They treated our home like a gallery commission. Every detail, from the shadow gaps to the brass, was considered.",
+      "name": "Eleanor V.",
+      "role": "Hawthorne Residence",
+      "rating": 5
+    },
+    {
+      "quote": "Calm, precise and always ahead of schedule. The kitchen is the room we now live in.",
+      "name": "Marcus & Aiko T.",
+      "role": "Kitchen renovation",
+      "rating": 5
+    },
+    {
+      "quote": "Our bathroom feels like a boutique hotel. The team's taste and discipline were remarkable.",
+      "name": "Priya S.",
+      "role": "Linden Court",
+      "rating": 5
+    },
+    {
+      "quote": "A rare studio that is both beautiful in its design and rigorous on site. Highly recommended.",
+      "name": "Jonathan R.",
+      "role": "Whole-floor renovation",
+      "rating": 4
+    }
   ],
   "gallery": [
-    { "src": "/img/luxury/inspo-1.jpg", "w": 864, "h": 1152, "alt": "Tall interior inspiration image with warm, softly lit architectural details" },
-    { "src": "/img/luxury/inspo-2.jpg", "w": 1152, "h": 864, "alt": "Elegant interior inspiration scene with natural materials" },
-    { "src": "/img/luxury/hero-living.jpg", "w": 864, "h": 1152, "alt": "Refined living room with generous light and neutral tones" },
-    { "src": "/img/luxury/kitchen-after.jpg", "w": 1152, "h": 864, "alt": "Luxury kitchen with stone and timber finishes" },
-    { "src": "/img/luxury/bath-after.jpg", "w": 1152, "h": 864, "alt": "Serene stone bathroom with soft natural light" }
+    {
+      "src": "/img/luxury/inspo-1.jpg",
+      "w": 864,
+      "h": 1152,
+      "alt": "Tall interior inspiration image with warm, softly lit architectural details"
+    },
+    {
+      "src": "/img/luxury/inspo-2.jpg",
+      "w": 1152,
+      "h": 864,
+      "alt": "Elegant interior inspiration scene with natural materials"
+    },
+    {
+      "src": "/img/luxury/hero-living.jpg",
+      "w": 864,
+      "h": 1152,
+      "alt": "Refined living room with generous light and neutral tones"
+    },
+    {
+      "src": "/img/luxury/kitchen-after.jpg",
+      "w": 1152,
+      "h": 864,
+      "alt": "Luxury kitchen with stone and timber finishes"
+    },
+    {
+      "src": "/img/luxury/bath-after.jpg",
+      "w": 1152,
+      "h": 864,
+      "alt": "Serene stone bathroom with soft natural light"
+    },
+    {
+      "src": "/img/luxury/kitchen-3.jpg",
+      "w": 1152,
+      "h": 864,
+      "alt": "Compact luxury kitchen with fluted walnut cabinets and stone surfaces"
+    },
+    {
+      "src": "/img/luxury/bath-3.jpg",
+      "w": 1152,
+      "h": 864,
+      "alt": "Spa bathroom with a freestanding tub and floor-to-ceiling stone"
+    }
+  ],
+  "kitchens": [
+    {
+      "src": "/img/luxury/kitchen-after.jpg",
+      "alt": "Finished luxury kitchen with custom cabinetry and stone countertops",
+      "caption": "Hawthorne Residence, a 1920s kitchen reimagined in walnut and honed marble."
+    },
+    {
+      "src": "/img/luxury/kitchen-2.jpg",
+      "alt": "Bright renovated kitchen with pale oak cabinetry and a garden outlook",
+      "caption": "Ashbury Townhouse, a galley kitchen opened to the garden in pale oak and clay plaster."
+    },
+    {
+      "src": "/img/luxury/kitchen-3.jpg",
+      "alt": "Compact luxury kitchen with fluted walnut cabinets and stone surfaces",
+      "caption": "The Whitmore apartment, a compact chef's kitchen in fluted walnut and honed quartzite."
+    }
+  ],
+  "bathrooms": [
+    {
+      "src": "/img/luxury/bath-after.jpg",
+      "alt": "Finished spa-style bathroom with stone walls and elegant fixtures",
+      "caption": "Linden Court, a primary bath transformed into a quiet, stone-clad retreat."
+    },
+    {
+      "src": "/img/luxury/bath-2.jpg",
+      "alt": "Jewel-box powder room with veined marble and brass fixtures",
+      "caption": "Elm House powder room, veined marble and antique brass in a jewel-box space."
+    },
+    {
+      "src": "/img/luxury/bath-3.jpg",
+      "alt": "Spa bathroom with a freestanding tub and floor-to-ceiling stone",
+      "caption": "The Meridian suite, a spa bath with a freestanding tub and floor-to-ceiling stone."
+    }
   ]
 }

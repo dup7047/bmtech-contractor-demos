@@ -12,7 +12,9 @@
     "test:e2e": "playwright test",
     "shots": "node scripts/screenshots.mjs",
     "sheets": "python3 scripts/contact-sheet.py",
-    "lh": "node scripts/lighthouse.mjs"
+    "lh": "node scripts/lighthouse.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "playwright test -c playwright.unit.config.ts"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.0",

@@ -21,9 +21,17 @@ npm run dev            # http://localhost:3000
 npm run build && npm run start -- -p 3100
 ```
 
+## Docs
+- [Specification](docs/SPEC.md)
+- [Design decisions](docs/DECISIONS.md)
+- [Tasks](docs/TASKS.md)
+- [Requirements traceability](docs/REQUIREMENTS.md)
+
 ## Tests
 ```bash
 npx playwright install chromium
+npm run typecheck                      # tsc --noEmit
+npm run test:unit                      # estimator, lead scoring, receptionist intents (no browser)
 npm run build && npx playwright test   # desktop 1440 + mobile 390: console errors, overflow, navigation, feature smoke
 npm run lh                             # Lighthouse (needs a server on :3100)
 npm run shots && npm run sheets        # full-page screenshots + contact sheets

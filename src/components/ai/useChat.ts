@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { GREETING, respond } from "./receptionist";
+import { greeting, respond, type Lang } from "./receptionist";
 
 export type ChatMessage = { id: number; role: "bot" | "user"; text: string };
 export type ChatState = {
@@ -10,10 +10,10 @@ export type ChatState = {
   send: (text: string) => void;
 };
 
-export function useChat(): ChatState {
-  const [messages, setMessages] = useState<ChatMessage[]>([{ id: 0, role: "bot", text: GREETING.text }]);
+export function useChat(lang: Lang = "en"): ChatState {
+  const [messages, setMessages] = useState<ChatMessage[]>([{ id: 0, role: "bot", text: greeting(lang).text }]);
   const [typing, setTyping] = useState(false);
-  const [chips, setChips] = useState<string[]>(GREETING.chips);
+  const [chips, setChips] = useState<string[]>(greeting(lang).chips);
   const idRef = useRef(1);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -28,12 +28,12 @@ export function useChat(): ChatState {
     setChips([]);
     setTyping(true);
     timer.current = setTimeout(() => {
-      const r = respond(text);
+      const r = respond(text, lang);
       setMessages((m) => [...m, { id: idRef.current++, role: "bot", text: r.text }]);
       setChips(r.chips);
       setTyping(false);
     }, 800);
-  }, []);
+  }, [lang]);
 
   return { messages, typing, chips, send };
 }

@@ -1,12 +1,15 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import SimulatedBadge from "@/components/shared/SimulatedBadge";
+import data from "@/data/ai.json";
+import type { Lang } from "./receptionist";
 import type { ChatState } from "./useChat";
 
-export default function ChatPanel({ chat, onClose, compact = false }: { chat: ChatState; onClose?: () => void; compact?: boolean }) {
+export default function ChatPanel({ chat, lang = "en", onClose, compact = false }: { chat: ChatState; lang?: Lang; onClose?: () => void; compact?: boolean }) {
   const uid = useId();
   const [text, setText] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
+  const c = data.i18n[lang].chat;
 
   useEffect(() => {
     const el = logRef.current;
@@ -26,12 +29,12 @@ export default function ChatPanel({ chat, onClose, compact = false }: { chat: Ch
           N
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-sm font-semibold">NexBuild Receptionist</p>
-          <p className="text-xs text-muted">Simulated AI, no real model</p>
+          <p className="truncate font-display text-sm font-semibold">{c.name}</p>
+          <p className="text-xs text-muted">{c.subtitle}</p>
         </div>
         <SimulatedBadge label="Simulated" />
         {onClose && (
-          <button type="button" onClick={onClose} aria-label="Close chat" className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted hover:text-fg">
+          <button type="button" onClick={onClose} aria-label={c.close} className="ml-1 flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted hover:text-fg">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
           </button>
         )}
@@ -40,7 +43,7 @@ export default function ChatPanel({ chat, onClose, compact = false }: { chat: Ch
         ref={logRef}
         role="log"
         aria-live="polite"
-        aria-label="Conversation with the simulated AI receptionist"
+        aria-label={c.logLabel}
         data-testid="chat-log"
         className={`flex flex-col gap-3 overflow-y-auto px-4 py-4 ${compact ? "h-64" : "h-80"}`}
       >
@@ -52,42 +55,42 @@ export default function ChatPanel({ chat, onClose, compact = false }: { chat: Ch
               m.role === "user" ? "self-end rounded-br-sm bg-gradient-to-r from-[#22D3EE] to-[#A78BFA] text-accent-fg" : "self-start rounded-bl-sm border border-border bg-bg"
             }`}
           >
-            <span className="sr-only">{m.role === "user" ? "You: " : "NexBuild: "}</span>
+            <span className="sr-only">{m.role === "user" ? c.you : c.bot}</span>
             {m.text}
           </p>
         ))}
         {chat.typing && (
           <p className="self-start rounded-2xl rounded-bl-sm border border-border bg-bg px-4 py-3" data-testid="typing-indicator">
-            <span className="sr-only">NexBuild is typing</span>
+            <span className="sr-only">{c.typing}</span>
             <span aria-hidden="true" className="flex gap-1"><span className="ai-dot" /><span className="ai-dot" /><span className="ai-dot" /></span>
           </p>
         )}
       </div>
       <div className="flex flex-wrap gap-2 border-t border-border px-4 py-3" aria-label="Quick replies" role="group">
-        {chat.chips.map((c) => (
+        {chat.chips.map((chip) => (
           <button
-            key={c}
+            key={chip}
             type="button"
-            onClick={() => chat.send(c)}
+            onClick={() => chat.send(chip)}
             className="rounded-full border border-border bg-bg px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-accent hover:text-accent"
           >
-            {c}
+            {chip}
           </button>
         ))}
-        {chat.chips.length === 0 && <span className="py-1.5 text-xs text-muted">Quick replies appear after each answer</span>}
+        {chat.chips.length === 0 && <span className="py-1.5 text-xs text-muted">{c.quickEmpty}</span>}
       </div>
       <form onSubmit={submit} className="flex gap-2 border-t border-border p-3">
-        <label htmlFor={`${uid}-msg`} className="sr-only">Type a message to the receptionist</label>
+        <label htmlFor={`${uid}-msg`} className="sr-only">{c.placeholder}</label>
         <input
           id={`${uid}-msg`}
           data-testid="chat-input"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Ask about estimates, booking, hours…"
+          placeholder={c.placeholder}
           autoComplete="off"
           className="min-w-0 flex-1 rounded-full border border-border bg-bg px-4 py-2.5 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none"
         />
-        <button type="submit" data-testid="chat-send" className="ai-btn !px-4 !py-2.5 !text-sm">Send</button>
+        <button type="submit" data-testid="chat-send" className="ai-btn !px-4 !py-2.5 !text-sm">{c.send}</button>
       </form>
     </div>
   );

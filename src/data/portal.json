@@ -3,18 +3,54 @@
   "company": "Forge & Steel Construction",
   "tagline": "Industrial-strength building",
   "nav": [
-    { "label": "Services", "href": "/portal#services" },
-    { "label": "Client portal", "href": "/portal#portal" },
-    { "label": "Results", "href": "/portal#results" },
-    { "label": "Contact", "href": "/portal#contact" }
+    {
+      "label": "Services",
+      "href": "/portal#services"
+    },
+    {
+      "label": "Client portal",
+      "href": "/portal#portal"
+    },
+    {
+      "label": "Results",
+      "href": "/portal#results"
+    },
+    {
+      "label": "Contact",
+      "href": "/portal#contact"
+    }
   ],
   "services": [
-    { "n": "01", "title": "Structural steel", "text": "Erection, welding and connections for mid-rise and industrial frames, from shop drawings to topping out." },
-    { "n": "02", "title": "Commercial build-out", "text": "Core and shell, tenant fit-out and vertical expansions delivered around live buildings." },
-    { "n": "03", "title": "Design-build", "text": "One contract, one team. Early pricing and constructability review before the first pour." },
-    { "n": "04", "title": "Concrete & foundations", "text": "Deep foundations, post-tensioned slabs and cast-in-place cores on tight urban sites." },
-    { "n": "05", "title": "Site logistics", "text": "Crane planning, hoisting and deliveries scheduled to the hour so neighbours barely notice." },
-    { "n": "06", "title": "Safety & compliance", "text": "Daily toolbox talks, third-party audits and a recordable-free record we publish to clients." }
+    {
+      "n": "01",
+      "title": "Structural steel",
+      "text": "Erection, welding and connections for mid-rise and industrial frames, from shop drawings to topping out."
+    },
+    {
+      "n": "02",
+      "title": "Commercial build-out",
+      "text": "Core and shell, tenant fit-out and vertical expansions delivered around live buildings."
+    },
+    {
+      "n": "03",
+      "title": "Design-build",
+      "text": "One contract, one team. Early pricing and constructability review before the first pour."
+    },
+    {
+      "n": "04",
+      "title": "Concrete & foundations",
+      "text": "Deep foundations, post-tensioned slabs and cast-in-place cores on tight urban sites."
+    },
+    {
+      "n": "05",
+      "title": "Site logistics",
+      "text": "Crane planning, hoisting and deliveries scheduled to the hour so neighbours barely notice."
+    },
+    {
+      "n": "06",
+      "title": "Safety & compliance",
+      "text": "Daily toolbox talks, third-party audits and a recordable-free record we publish to clients."
+    }
   ],
   "portalFeatures": [
     "Live progress by phase, updated every Friday",
@@ -24,17 +60,47 @@
     "See invoices and pay securely online"
   ],
   "stats": [
-    { "value": "214", "label": "Projects delivered" },
-    { "value": "4.1M", "label": "Sq ft built" },
-    { "value": "1.2M", "label": "Hours without a lost-time incident" },
-    { "value": "96%", "label": "On-schedule completions" }
+    {
+      "value": "214",
+      "label": "Projects delivered"
+    },
+    {
+      "value": "4.1M",
+      "label": "Sq ft built"
+    },
+    {
+      "value": "1.2M",
+      "label": "Hours without a lost-time incident"
+    },
+    {
+      "value": "96%",
+      "label": "On-schedule completions"
+    }
   ],
   "testimonials": [
-    { "quote": "I used to chase weekly emails. Now I open the portal on Monday and know exactly where Tower B stands, down to the photos from yesterday.", "name": "Marcus Hale", "role": "Owner's rep, Hale Capital Partners", "rating": 5 },
-    { "quote": "Change orders used to sit for two weeks. With the portal we approved three in one afternoon, with the cost impact in front of us.", "name": "Priya Raman", "role": "Development director, Northgate Realty", "rating": 5 },
-    { "quote": "Their crews are tidy, quiet and early. The transparency is what sets them apart from every other GC we've hired.", "name": "Dale Whitfield", "role": "Facilities VP, Ridgeline Logistics", "rating": 5 }
+    {
+      "quote": "I used to chase weekly emails. Now I open the portal on Monday and know exactly where Tower B stands, down to the photos from yesterday.",
+      "name": "Marcus Hale",
+      "role": "Owner's rep, Hale Capital Partners",
+      "rating": 5
+    },
+    {
+      "quote": "Change orders used to sit for two weeks. With the portal we approved three in one afternoon, with the cost impact in front of us.",
+      "name": "Priya Raman",
+      "role": "Development director, Northgate Realty",
+      "rating": 5
+    },
+    {
+      "quote": "Their crews are tidy, quiet and early. The transparency is what sets them apart from every other GC we've hired.",
+      "name": "Dale Whitfield",
+      "role": "Facilities VP, Ridgeline Logistics",
+      "rating": 5
+    }
   ],
-  "demo": { "email": "demo@forgesteel.test", "password": "demo1234" },
+  "demo": {
+    "email": "demo@forgesteel.test",
+    "password": "demo1234"
+  },
   "project": {
     "name": "Hudson Yards Mixed-Use, Tower B",
     "address": "Fictional site, 41st Street West, New York",
@@ -42,46 +108,230 @@
     "super": "Dana Okafor, Superintendent",
     "completion": "Sep 18, 2027",
     "phases": [
-      { "name": "Site prep & excavation", "pct": 100 },
-      { "name": "Foundations", "pct": 100 },
-      { "name": "Structural steel", "pct": 78 },
-      { "name": "Concrete decks", "pct": 55 },
-      { "name": "Envelope & glazing", "pct": 20 },
-      { "name": "MEP rough-in", "pct": 12 },
-      { "name": "Interior finishes", "pct": 0 }
+      {
+        "name": "Site prep & excavation",
+        "pct": 100
+      },
+      {
+        "name": "Foundations",
+        "pct": 100
+      },
+      {
+        "name": "Structural steel",
+        "pct": 78
+      },
+      {
+        "name": "Concrete decks",
+        "pct": 55
+      },
+      {
+        "name": "Envelope & glazing",
+        "pct": 20
+      },
+      {
+        "name": "MEP rough-in",
+        "pct": 12
+      },
+      {
+        "name": "Interior finishes",
+        "pct": 0
+      }
     ]
   },
   "milestones": [
-    { "date": "2026-12-03", "title": "Level 14 steel inspection", "status": "Scheduled" },
-    { "date": "2026-12-08", "title": "Level 15 concrete pour", "status": "Scheduled" },
-    { "date": "2026-12-11", "title": "Owner walk-through", "status": "Scheduled" },
-    { "date": "2026-12-17", "title": "Curtain wall mock-up review", "status": "Scheduled" },
-    { "date": "2026-12-22", "title": "Level 16 steel delivery", "status": "Scheduled" },
-    { "date": "2027-01-12", "title": "Topping out ceremony", "status": "Planned" }
+    {
+      "date": "2026-12-03",
+      "title": "Level 14 steel inspection",
+      "status": "Scheduled"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "Level 15 concrete pour",
+      "status": "Scheduled"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Owner walk-through",
+      "status": "Scheduled"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Curtain wall mock-up review",
+      "status": "Scheduled"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Level 16 steel delivery",
+      "status": "Scheduled"
+    },
+    {
+      "date": "2027-01-12",
+      "title": "Topping out ceremony",
+      "status": "Planned"
+    }
   ],
   "photos": [
-    { "date": "Nov 24, 2026", "src": "/img/portal/site-day1.jpg", "alt": "Steel columns and beams rising on the Level 12 deck under an overcast sky", "caption": "Level 12 column erection, east bay" },
-    { "date": "Nov 25, 2026", "src": "/img/portal/site-day2.jpg", "alt": "Crane lifting a steel beam into position at the building frame", "caption": "Tower crane setting Level 13 beams" },
-    { "date": "Nov 27, 2026", "src": "/img/portal/site-day3.jpg", "alt": "Ironworkers bolting connections on the upper steel frame", "caption": "Bolt-up crew on Level 13 connections" },
-    { "date": "Nov 30, 2026", "src": "/img/portal/site-day4.jpg", "alt": "Completed steel frame section with deck pans ready for concrete", "caption": "Metal deck installed, ready for pour" }
+    {
+      "date": "Nov 24, 2026",
+      "src": "/img/portal/site-day1.jpg",
+      "alt": "Steel columns and beams rising on the Level 12 deck under an overcast sky",
+      "caption": "Level 12 column erection, east bay"
+    },
+    {
+      "date": "Nov 25, 2026",
+      "src": "/img/portal/site-day2.jpg",
+      "alt": "Crane lifting a steel beam into position at the building frame",
+      "caption": "Tower crane setting Level 13 beams"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "src": "/img/portal/site-day3.jpg",
+      "alt": "Ironworkers bolting connections on the upper steel frame",
+      "caption": "Bolt-up crew on Level 13 connections"
+    },
+    {
+      "date": "Nov 30, 2026",
+      "src": "/img/portal/site-day4.jpg",
+      "alt": "Completed steel frame section with deck pans ready for concrete",
+      "caption": "Metal deck installed, ready for pour"
+    }
   ],
   "documents": [
-    { "name": "Structural drawings, Rev D", "type": "PDF", "size": "18.4 MB", "date": "Nov 12, 2026" },
-    { "name": "Building permit BP-2026-0417", "type": "PDF", "size": "1.2 MB", "date": "Aug 03, 2026" },
-    { "name": "Weekly progress report, Nov 27", "type": "PDF", "size": "3.6 MB", "date": "Nov 27, 2026" },
-    { "name": "Steel mill test reports", "type": "ZIP", "size": "42.0 MB", "date": "Nov 19, 2026" },
-    { "name": "Insurance certificate", "type": "PDF", "size": "0.4 MB", "date": "Jan 15, 2026" },
-    { "name": "Project schedule, baseline 4", "type": "XLSX", "size": "2.1 MB", "date": "Oct 30, 2026" }
+    {
+      "name": "Structural drawings, Rev D",
+      "type": "PDF",
+      "size": "18.4 MB",
+      "date": "Nov 12, 2026"
+    },
+    {
+      "name": "Building permit BP-2026-0417",
+      "type": "PDF",
+      "size": "1.2 MB",
+      "date": "Aug 03, 2026"
+    },
+    {
+      "name": "Weekly progress report, Nov 27",
+      "type": "PDF",
+      "size": "3.6 MB",
+      "date": "Nov 27, 2026"
+    },
+    {
+      "name": "Steel mill test reports",
+      "type": "ZIP",
+      "size": "42.0 MB",
+      "date": "Nov 19, 2026"
+    },
+    {
+      "name": "Insurance certificate",
+      "type": "PDF",
+      "size": "0.4 MB",
+      "date": "Jan 15, 2026"
+    },
+    {
+      "name": "Project schedule, baseline 4",
+      "type": "XLSX",
+      "size": "2.1 MB",
+      "date": "Oct 30, 2026"
+    }
   ],
   "changeOrders": [
-    { "id": "CO-014", "title": "Upgrade lobby slab to polished concrete", "amount": 48200, "days": 3, "status": "Pending", "note": "Owner-requested finish change; adds three days to Level 1." },
-    { "id": "CO-015", "title": "Add rooftop mechanical screen", "amount": 112500, "days": 8, "status": "Pending", "note": "Required by revised zoning comments." },
-    { "id": "CO-013", "title": "Relocate loading dock door", "amount": 15750, "days": 0, "status": "Approved", "note": "Approved Nov 9, 2026." }
+    {
+      "id": "CO-014",
+      "title": "Upgrade lobby slab to polished concrete",
+      "amount": 48200,
+      "days": 3,
+      "status": "Pending",
+      "note": "Owner-requested finish change; adds three days to Level 1."
+    },
+    {
+      "id": "CO-015",
+      "title": "Add rooftop mechanical screen",
+      "amount": 112500,
+      "days": 8,
+      "status": "Pending",
+      "note": "Required by revised zoning comments."
+    },
+    {
+      "id": "CO-013",
+      "title": "Relocate loading dock door",
+      "amount": 15750,
+      "days": 0,
+      "status": "Approved",
+      "note": "Approved Nov 9, 2026."
+    }
   ],
   "invoices": [
-    { "id": "INV-1042", "desc": "Progress billing #8, October", "due": "Nov 15, 2026", "amount": 486000, "status": "Overdue" },
-    { "id": "INV-1051", "desc": "Progress billing #9, November", "due": "Dec 15, 2026", "amount": 512400, "status": "Due" },
-    { "id": "INV-1033", "desc": "Progress billing #7, September", "due": "Oct 15, 2026", "amount": 455900, "status": "Paid" },
-    { "id": "INV-1021", "desc": "Progress billing #6, August", "due": "Sep 15, 2026", "amount": 431250, "status": "Paid" }
+    {
+      "id": "INV-1042",
+      "desc": "Progress billing #8, October",
+      "due": "Nov 15, 2026",
+      "amount": 486000,
+      "status": "Overdue"
+    },
+    {
+      "id": "INV-1051",
+      "desc": "Progress billing #9, November",
+      "due": "Dec 15, 2026",
+      "amount": 512400,
+      "status": "Due"
+    },
+    {
+      "id": "INV-1033",
+      "desc": "Progress billing #7, September",
+      "due": "Oct 15, 2026",
+      "amount": 455900,
+      "status": "Paid"
+    },
+    {
+      "id": "INV-1021",
+      "desc": "Progress billing #6, August",
+      "due": "Sep 15, 2026",
+      "amount": 431250,
+      "status": "Paid"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "title": "New daily photos posted",
+      "body": "Four new photos from Nov 30 are in Daily site photos, including the metal deck on Level 13.",
+      "time": "2 hours ago",
+      "unread": true
+    },
+    {
+      "id": "n2",
+      "title": "Change order CO-014 awaiting approval",
+      "body": "Upgrade lobby slab to polished concrete \u00b7 $48,200 and three added days.",
+      "time": "Yesterday",
+      "unread": true
+    },
+    {
+      "id": "n3",
+      "title": "Invoice INV-1042 due",
+      "body": "Progress billing #8 for October ($486,000) is overdue. Pay it from Invoices & payments.",
+      "time": "3 days ago",
+      "unread": true
+    },
+    {
+      "id": "n4",
+      "title": "Inspection passed",
+      "body": "The Level 12 steel inspection was signed off with no outstanding comments.",
+      "time": "Nov 24",
+      "unread": true
+    },
+    {
+      "id": "n5",
+      "title": "Document shared",
+      "body": "Weekly progress report, Nov 27 was added to Documents.",
+      "time": "Nov 27",
+      "unread": false
+    },
+    {
+      "id": "n6",
+      "title": "Schedule update",
+      "body": "Level 15 concrete pour is confirmed for Dec 8. See the construction calendar.",
+      "time": "Nov 28",
+      "unread": false
+    }
   ]
 }

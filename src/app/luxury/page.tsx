@@ -3,6 +3,7 @@ import Image from "next/image";
 import data from "@/data/luxury.json";
 import { BookingCalendar, SimulatedBadge, SiteFooter, SiteHeader } from "@/components/shared";
 import BeforeAfter from "@/components/luxury/BeforeAfter";
+import Galleries from "@/components/luxury/Galleries";
 import Estimator from "@/components/luxury/Estimator";
 import InquiryForm from "@/components/luxury/InquiryForm";
 
@@ -79,24 +80,12 @@ export default function Page() {
         <section id="showcase" aria-labelledby="showcase-title" className="scroll-mt-20 bg-surface py-20 sm:py-28">
           <div className={wrap}>
             <Head id="showcase-title" eyebrow="Signature rooms" title="Kitchens and bathrooms, perfected" />
-            <div className="space-y-20 sm:space-y-28">
-              {data.showcase.map((s) => (
-                <article key={s.id} id={s.id} className="grid scroll-mt-24 items-center gap-8 lg:grid-cols-2 lg:gap-20">
-                  <div className={`group relative aspect-[4/3] overflow-hidden ${s.flip ? "lg:order-2" : ""}`}>
-                    <Image src={asset(s.image)} alt={s.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1200ms] motion-safe:group-hover:scale-105" />
-                  </div>
-                  <div>
-                    <p className={label}>{s.eyebrow}</p>
-                    <div className="my-5 h-px w-16 bg-[color:var(--champagne)]" />
-                    <h3 className="font-display text-3xl font-medium leading-tight sm:text-5xl">{s.title}</h3>
-                    <p className="mt-5 text-lg font-light leading-relaxed text-muted">{s.body}</p>
-                    <ul className="mt-8 divide-y divide-border border-y border-border">
-                      {s.points.map((p) => <li key={p} className="py-3 text-sm uppercase tracking-[0.15em]">{p}</li>)}
-                    </ul>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <Galleries
+              kitchens={data.kitchens}
+              bathrooms={data.bathrooms}
+              kitchenIntro={data.showcase[0]}
+              bathroomIntro={data.showcase[1]}
+            />
           </div>
         </section>
 

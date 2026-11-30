@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { asset } from "@/lib/asset";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,16 @@ import Testimonials from "@/components/shared/Testimonials";
 import ProjectMap from "@/components/commercial/ProjectMap";
 import PortfolioFilter from "@/components/commercial/PortfolioFilter";
 import ContactTabs from "@/components/commercial/ContactTabs";
+
+
+const ICONS: Record<string, ReactNode> = {
+  estimate: <><path d="M6 3h9l5 5v13H6z" /><path d="M15 3v5h5M8 13h8M8 17h5" /></>,
+  hardhat: <><path d="M4 14h16v3H4z" /><path d="M5 14a7 7 0 0 1 14 0" /><path d="M12 7V4M3 17h18" /></>,
+  clipboard: <><rect x="6" y="4" width="12" height="17" rx="2" /><path d="M9 4V3h6v1M8 10h8M8 14h6" /></>,
+  compass: <><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5 10 10l-1.5 5.5L14 14z" /></>,
+  interior: <><path d="M4 20V8l8-4 8 4v12" /><path d="M10 20v-6h4v6" /></>,
+  mep: <><path d="M4 10h6v10H4zM14 4h6v16h-6z" /><path d="M7 7V4h3M17 20v-3" /></>,
+};
 
 export default function Page() {
   const { hero } = data;
@@ -62,6 +73,22 @@ export default function Page() {
           </dl>
         </section>
 
+
+        <Section id="services" aria-labelledby="services-h">
+          <SectionHeading id="services-h" eyebrow="What we do" title="Services" intro="A full-service commercial builder, from the first estimate to the last punch-list item." />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {data.services.map((s) => (
+              <li key={s.id} className="card-lift rounded-lg border border-border bg-surface p-6">
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-sm border border-accent/40 text-accent" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{ICONS[s.icon]}</svg>
+                </span>
+                <h3 className="font-display text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section id="projects" aria-labelledby="projects-h">
           <SectionHeading id="projects-h" eyebrow="Across the five boroughs" title="Our work, mapped" intro="Select a pin to see project details, or filter by sector." />
           <ProjectMap projects={data.projects} sectors={data.sectors} />
@@ -111,9 +138,11 @@ export default function Page() {
         <Section id="clients" aria-labelledby="clients-h" className="bg-surface/40">
           <SectionHeading id="clients-h" eyebrow="Client testimonials" title="Trusted by owners who can't afford delays" />
           <Testimonials items={data.testimonials} />
-          <ul aria-label="Selected clients" className="mt-12 flex flex-wrap justify-center gap-x-10 gap-y-4 border-t border-border pt-8">
+          <ul aria-label="Selected clients" className="mt-12 grid grid-cols-2 gap-3 border-t border-border pt-8 sm:grid-cols-3 lg:grid-cols-6">
             {data.clients.map((c) => (
-              <li key={c} className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-muted">{c}</li>
+              <li key={c} className="flex min-h-20 items-center justify-center border border-border bg-bg px-3 py-4 text-center">
+                <span className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-muted sm:text-sm">{c}</span>
+              </li>
             ))}
           </ul>
         </Section>
@@ -121,7 +150,7 @@ export default function Page() {
         <Section id="contact" aria-labelledby="contact-h">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
             <div>
-              <SectionHeading id="contact-h" eyebrow="Start a conversation" title="Bid with us, or build with us" intro="Owners: send us your RFP. Trade partners: get prequalified for upcoming bid packages." className="mb-6" />
+              <SectionHeading id="contact-h" eyebrow="Start a conversation" title="Bid with us, or build with us" intro="Owners: send us your RFP. Trade partners: register your firm for upcoming bid packages." className="mb-6" />
               <address className="space-y-1 text-sm not-italic text-muted">
                 <p>{data.contact.address}</p>
                 <p><a href={`tel:${data.contact.phone.replace(/\D/g, "")}`} className="underline underline-offset-4 hover:text-accent">{data.contact.phone}</a></p>

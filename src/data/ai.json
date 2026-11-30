@@ -3,109 +3,1095 @@
   "company": "NexBuild AI Contracting",
   "tagline": "Your 24/7 AI receptionist",
   "nav": [
-    { "label": "Features", "href": "/ai#features" },
-    { "label": "Receptionist", "href": "/ai#receptionist" },
-    { "label": "Estimate", "href": "/ai#estimate" },
-    { "label": "Booking", "href": "/ai#booking" },
-    { "label": "Follow-ups", "href": "/ai#followups" }
+    {
+      "label": "Features",
+      "href": "/ai#features"
+    },
+    {
+      "label": "Receptionist",
+      "href": "/ai#receptionist"
+    },
+    {
+      "label": "Estimate",
+      "href": "/ai#estimate"
+    },
+    {
+      "label": "Booking",
+      "href": "/ai#booking"
+    },
+    {
+      "label": "Follow-ups",
+      "href": "/ai#followups"
+    }
   ],
   "i18n": {
     "en": {
-      "nav": ["Features", "Receptionist", "Estimate", "Booking", "Follow-ups"],
+      "nav": [
+        "Features",
+        "Receptionist",
+        "Estimate",
+        "Booking",
+        "Follow-ups"
+      ],
       "cta": "Get an estimate",
       "eyebrow": "AI-powered general contracting",
       "heroTitle": "Your 24/7 AI receptionist",
       "heroSub": "NexBuild answers every call and message, qualifies the project, books the site visit and follows up until the job is won. Real crews, zero missed leads.",
       "ctaPrimary": "Get an instant estimate",
       "ctaSecondary": "Chat with the receptionist",
-      "features": { "eyebrow": "Features", "title": "Automation that never clocks out", "intro": "Six systems working behind every NexBuild project, from the first message to the final walkthrough." },
-      "receptionist": { "eyebrow": "AI receptionist", "title": "Ask it anything. It answers in seconds.", "intro": "Try estimates, booking, hours or an emergency. This demo uses scripted rules, so no real AI model is called." },
-      "estimate": { "eyebrow": "Intelligent estimate", "title": "Tell us about your project. We score it instantly.", "intro": "Five quick steps. Our lead-scoring logic rates urgency, budget and scope so the right crew calls you first." },
-      "booking": { "eyebrow": "Automated booking", "title": "Pick a slot. We handle the rest.", "intro": "Live-looking availability, instant confirmation and calendar invites for you and the crew." },
-      "followups": { "eyebrow": "Automated follow-ups", "title": "Nobody falls through the cracks", "intro": "Submit an estimate request above and watch the email and SMS sequence it triggers." },
-      "reviews": { "eyebrow": "Client stories", "title": "Homeowners and managers love the speed" },
-      "language": "Language"
+      "features": {
+        "eyebrow": "Features",
+        "title": "Automation that never clocks out",
+        "intro": "Six systems working behind every NexBuild project, from the first message to the final walkthrough."
+      },
+      "receptionist": {
+        "eyebrow": "AI receptionist",
+        "title": "Ask it anything. It answers in seconds.",
+        "intro": "Try estimates, booking, hours or an emergency. This demo uses scripted rules, so no real AI model is called."
+      },
+      "estimate": {
+        "eyebrow": "Intelligent estimate",
+        "title": "Tell us about your project. We score it instantly.",
+        "intro": "Five quick steps. Our lead-scoring logic rates urgency, budget and scope so the right crew calls you first."
+      },
+      "booking": {
+        "eyebrow": "Automated booking",
+        "title": "Pick a slot. We handle the rest.",
+        "intro": "Live-looking availability, instant confirmation and calendar invites for you and the crew."
+      },
+      "followups": {
+        "eyebrow": "Automated follow-ups",
+        "title": "Nobody falls through the cracks",
+        "intro": "Submit an estimate request above and watch the email and SMS sequence it triggers."
+      },
+      "reviews": {
+        "eyebrow": "Client stories",
+        "title": "Homeowners and managers love the speed"
+      },
+      "language": "Language",
+      "chat": {
+        "placeholder": "Ask about estimates, booking, hours…",
+        "send": "Send",
+        "typing": "NexBuild is typing",
+        "you": "You: ",
+        "bot": "NexBuild: ",
+        "quickEmpty": "Quick replies appear after each answer",
+        "name": "NexBuild Receptionist",
+        "subtitle": "Simulated AI, no real model",
+        "close": "Close chat",
+        "logLabel": "Conversation with the simulated AI receptionist",
+        "replies": {
+          "emergency": {
+            "text": "That sounds urgent. If anyone is in danger, call 911 first. I'm flagging this as an emergency and paging the on-call crew lead, who typically calls back within 15 minutes. Shut off water or power at the main if it's safe to do so.",
+            "chips": [
+              "Book a site visit",
+              "Talk to a human"
+            ]
+          },
+          "booking": {
+            "text": "Happy to book a free site visit. We have openings Monday to Friday, 9:00 AM to 4:30 PM. Pick a slot in the Automated booking section below and you'll get an instant confirmation.",
+            "chips": [
+              "Get an estimate",
+              "What are your hours?"
+            ]
+          },
+          "estimate": {
+            "text": "Most projects get a first estimate range in about two minutes. Tell me the project type, scope, budget and timeline in the Intelligent estimate form below, and I'll score it and queue a callback from an estimator.",
+            "chips": [
+              "Book a site visit",
+              "Is this an emergency?"
+            ]
+          },
+          "hours": {
+            "text": "Our office is open Monday to Friday, 7:00 AM to 6:00 PM, and Saturday 8:00 AM to 2:00 PM. I'm here 24/7, and emergency calls are answered by an on-call lead around the clock.",
+            "chips": [
+              "Book a site visit",
+              "Where do you work?"
+            ]
+          },
+          "area": {
+            "text": "NexBuild serves the greater Oakridge metro area and a 40-mile radius around it, covering residential and light-commercial projects. Share your zip code and I'll confirm coverage.",
+            "chips": [
+              "Get an estimate",
+              "Talk to a human"
+            ]
+          },
+          "human": {
+            "text": "No problem. I've noted a callback request for the front desk. A person will phone you during office hours. This is a demo, so no real call is placed.",
+            "chips": [
+              "What are your hours?",
+              "Book a site visit"
+            ]
+          },
+          "thanks": {
+            "text": "You're welcome! Anything else I can help with?",
+            "chips": [
+              "Get an estimate",
+              "Book a site visit"
+            ]
+          },
+          "greeting": {
+            "text": "Hi! I'm the NexBuild receptionist. I can help with estimates, booking a site visit, hours or an emergency. What do you need?",
+            "chips": [
+              "Get an estimate",
+              "Book a site visit",
+              "What are your hours?",
+              "I have an emergency"
+            ]
+          },
+          "fallback": {
+            "text": "I'm a simple scripted assistant, so I didn't quite catch that. I can help with estimates, booking, hours, service area or emergencies. Try one of these:",
+            "chips": [
+              "Get an estimate",
+              "Book a site visit",
+              "What are your hours?",
+              "I have an emergency"
+            ]
+          }
+        }
+      },
+      "estimateForm": {
+        "steps": [
+          "Project",
+          "Scope",
+          "Budget",
+          "Timeline",
+          "Photos & contact"
+        ],
+        "stepOf": "Step {n} of {total}:",
+        "back": "Back",
+        "continue": "Continue",
+        "scoreCta": "Score my project",
+        "projectLegend": "What are you building?",
+        "scopeLegend": "How big is the scope?",
+        "details": "Anything else we should know?",
+        "optional": "(optional)",
+        "detailsPlaceholder": "e.g. 1960s ranch, want to open the kitchen to the living room",
+        "budgetLegend": "What budget range are you working with?",
+        "timelineLegend": "When do you want to start?",
+        "photos": "Add photos",
+        "photosHint": "(optional, up to 4)",
+        "photosNote": "Previews stay in your browser. Nothing is uploaded.",
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Mobile for SMS updates",
+        "removePhoto": "Remove photo {name}",
+        "errors": {
+          "project": "Choose a project type to continue.",
+          "scope": "Choose a scope to continue.",
+          "budget": "Choose a budget range to continue.",
+          "timeline": "Choose a timeline to continue.",
+          "name": "Please enter your name.",
+          "email": "Please enter a valid email address."
+        },
+        "resultTitle": "Your project score",
+        "outOf": "out of 100",
+        "lead": "{tier} lead",
+        "hot": "Priority callback: an estimator will phone you within the hour.",
+        "warm": "An estimator will reach out within one business day.",
+        "cold": "We'll send a planning guide and check back when you're ready.",
+        "why": "Why this score",
+        "triggered": "Scroll down to see the follow-up sequence this request just triggered.",
+        "another": "Start another estimate",
+        "projectTypes": [
+          "Kitchen remodel",
+          "Bathroom remodel",
+          "Addition / ADU",
+          "Roofing & exterior",
+          "Smart-home retrofit",
+          "Commercial fit-out"
+        ],
+        "scopes": [
+          {
+            "value": "small",
+            "label": "Small",
+            "hint": "Repairs, single room refresh"
+          },
+          {
+            "value": "medium",
+            "label": "Medium",
+            "hint": "Full room or two rooms"
+          },
+          {
+            "value": "large",
+            "label": "Large",
+            "hint": "Whole floor, addition or multi-unit"
+          }
+        ],
+        "budgets": [
+          {
+            "value": "under10",
+            "label": "Under $10k"
+          },
+          {
+            "value": "10to30",
+            "label": "$10k – $30k"
+          },
+          {
+            "value": "30to75",
+            "label": "$30k – $75k"
+          },
+          {
+            "value": "75plus",
+            "label": "$75k +"
+          }
+        ],
+        "timelines": [
+          {
+            "value": "asap",
+            "label": "ASAP (within 2 weeks)"
+          },
+          {
+            "value": "1to3",
+            "label": "1 – 3 months"
+          },
+          {
+            "value": "3to6",
+            "label": "3 – 6 months"
+          },
+          {
+            "value": "research",
+            "label": "Just researching"
+          }
+        ]
+      },
+      "bookingForm": {
+        "title": "Free site visit",
+        "chooseDay": "Choose a day",
+        "available": "Available times on {day}",
+        "name": "Full name",
+        "email": "Email",
+        "confirm": "Confirm booking",
+        "confirmed": "Site visit confirmed",
+        "booked": "{name}, you're booked for {day} at {slot}. A crew lead will meet you on site, and a confirmation would be sent to {email}.",
+        "invites": "Calendar invites for you and the crew lead were queued (simulated).",
+        "another": "Book another time",
+        "errSlot": "Pick a time slot first.",
+        "errName": "Please enter your name.",
+        "errEmail": "Please enter a valid email address.",
+        "unavailable": " (unavailable)",
+        "aria": "Book a site visit"
+      },
+      "followupCopy": {
+        "active": "Sequence triggered for {name}. Messages shown below are simulated.",
+        "sample": "Sample sequence. Submit the estimate form to personalise it.",
+        "sent": "Sent (simulated)",
+        "scheduled": "Scheduled",
+        "items": [
+          {
+            "t": "T+0",
+            "ch": "Email",
+            "title": "Confirmation email",
+            "body": "Hi {who}, thanks for your {project} request. Your project score and next steps are attached."
+          },
+          {
+            "t": "T+5 min",
+            "ch": "SMS",
+            "title": "Text from your estimator",
+            "body": "NexBuild: Hi {who}! This is Jordan, your estimator. Want to book a free site visit this week? Reply YES."
+          },
+          {
+            "t": "T+1 day",
+            "ch": "Email",
+            "title": "Reminder email",
+            "body": "Hi {who}, a quick reminder: pick a site-visit slot and we'll bring material samples for your {project}."
+          },
+          {
+            "t": "T+3 days",
+            "ch": "SMS",
+            "title": "Friendly follow-up",
+            "body": "NexBuild: Still planning your {project}, {who}? Reply STOP to opt out or CALL and we'll ring you."
+          }
+        ]
+      },
+      "receptionistBullets": [
+        "Estimates and pricing questions",
+        "Booking a site visit",
+        "Opening hours and service area",
+        "Emergency triage and escalation"
+      ],
+      "openFloating": "Open the floating chat"
     },
     "es": {
-      "nav": ["Funciones", "Recepcionista", "Presupuesto", "Reservas", "Seguimiento"],
+      "nav": [
+        "Funciones",
+        "Recepcionista",
+        "Presupuesto",
+        "Reservas",
+        "Seguimiento"
+      ],
       "cta": "Pedir presupuesto",
       "eyebrow": "Construcción general impulsada por IA",
       "heroTitle": "Tu recepcionista de IA 24/7",
       "heroSub": "NexBuild atiende cada llamada y mensaje, califica el proyecto, agenda la visita y da seguimiento hasta cerrar el trabajo. Cuadrillas reales, cero clientes perdidos.",
       "ctaPrimary": "Presupuesto instantáneo",
       "ctaSecondary": "Chatear con la recepcionista",
-      "features": { "eyebrow": "Funciones", "title": "Automatización que nunca descansa", "intro": "Seis sistemas detrás de cada proyecto NexBuild, desde el primer mensaje hasta la entrega final." },
-      "receptionist": { "eyebrow": "Recepcionista de IA", "title": "Pregúntale lo que quieras. Responde en segundos.", "intro": "Prueba presupuestos, reservas, horarios o una emergencia. Esta demo usa reglas guionizadas, sin modelo de IA real." },
-      "estimate": { "eyebrow": "Presupuesto inteligente", "title": "Cuéntanos tu proyecto. Lo puntuamos al instante.", "intro": "Cinco pasos rápidos. Nuestra lógica califica urgencia, presupuesto y alcance para que la cuadrilla adecuada te llame primero." },
-      "booking": { "eyebrow": "Reservas automáticas", "title": "Elige un horario. Nosotros hacemos el resto.", "intro": "Disponibilidad al instante, confirmación inmediata e invitaciones de calendario." },
-      "followups": { "eyebrow": "Seguimiento automático", "title": "Nadie se queda sin respuesta", "intro": "Envía una solicitud de presupuesto arriba y mira la secuencia de correo y SMS que se activa." },
-      "reviews": { "eyebrow": "Historias de clientes", "title": "A propietarios y administradores les encanta la rapidez" },
-      "language": "Idioma"
+      "features": {
+        "eyebrow": "Funciones",
+        "title": "Automatización que nunca descansa",
+        "intro": "Seis sistemas detrás de cada proyecto NexBuild, desde el primer mensaje hasta la entrega final."
+      },
+      "receptionist": {
+        "eyebrow": "Recepcionista de IA",
+        "title": "Pregúntale lo que quieras. Responde en segundos.",
+        "intro": "Prueba presupuestos, reservas, horarios o una emergencia. Esta demo usa reglas guionizadas, sin modelo de IA real."
+      },
+      "estimate": {
+        "eyebrow": "Presupuesto inteligente",
+        "title": "Cuéntanos tu proyecto. Lo puntuamos al instante.",
+        "intro": "Cinco pasos rápidos. Nuestra lógica califica urgencia, presupuesto y alcance para que la cuadrilla adecuada te llame primero."
+      },
+      "booking": {
+        "eyebrow": "Reservas automáticas",
+        "title": "Elige un horario. Nosotros hacemos el resto.",
+        "intro": "Disponibilidad al instante, confirmación inmediata e invitaciones de calendario."
+      },
+      "followups": {
+        "eyebrow": "Seguimiento automático",
+        "title": "Nadie se queda sin respuesta",
+        "intro": "Envía una solicitud de presupuesto arriba y mira la secuencia de correo y SMS que se activa."
+      },
+      "reviews": {
+        "eyebrow": "Historias de clientes",
+        "title": "A propietarios y administradores les encanta la rapidez"
+      },
+      "language": "Idioma",
+      "chat": {
+        "placeholder": "Pregunta por presupuestos, reservas, horario…",
+        "send": "Enviar",
+        "typing": "NexBuild está escribiendo",
+        "you": "Tú: ",
+        "bot": "NexBuild: ",
+        "quickEmpty": "Las respuestas rápidas aparecen después de cada respuesta",
+        "name": "Recepcionista de NexBuild",
+        "subtitle": "IA simulada, sin modelo real",
+        "close": "Cerrar chat",
+        "logLabel": "Conversación con la recepcionista de IA simulada",
+        "replies": {
+          "emergency": {
+            "text": "Eso suena urgente. Si hay alguien en peligro, llama primero al 911. Estoy marcando esto como emergencia y avisando al jefe de cuadrilla de guardia, que suele devolver la llamada en 15 minutos. Cierra el agua o la luz en la llave principal si es seguro hacerlo.",
+            "chips": [
+              "Reservar una visita",
+              "Hablar con una persona"
+            ]
+          },
+          "booking": {
+            "text": "Con gusto reservo una visita gratis al sitio. Tenemos horarios de lunes a viernes, de 9:00 a 16:30. Elige un horario en la sección de reservas automáticas y recibirás una confirmación al instante.",
+            "chips": [
+              "Pedir presupuesto",
+              "¿Cuál es el horario?"
+            ]
+          },
+          "estimate": {
+            "text": "La mayoría de los proyectos reciben un rango de presupuesto inicial en unos dos minutos. Indica el tipo de proyecto, el alcance, el presupuesto y los plazos en el formulario de presupuesto inteligente y lo calificaré para que un estimador te llame.",
+            "chips": [
+              "Reservar una visita",
+              "Tengo una emergencia"
+            ]
+          },
+          "hours": {
+            "text": "Nuestra oficina está abierta de lunes a viernes, de 7:00 a 18:00, y los sábados de 8:00 a 14:00. Yo estoy disponible las 24 horas, y las emergencias las atiende un responsable de guardia.",
+            "chips": [
+              "Reservar una visita",
+              "¿Dónde trabajan?"
+            ]
+          },
+          "area": {
+            "text": "NexBuild trabaja en el área metropolitana de Oakridge y en un radio de 40 millas, en proyectos residenciales y comerciales ligeros. Comparte tu código postal y confirmo la cobertura.",
+            "chips": [
+              "Pedir presupuesto",
+              "Hablar con una persona"
+            ]
+          },
+          "human": {
+            "text": "Sin problema. Dejé una solicitud de llamada para la recepción. Una persona te telefoneará en horario de oficina. Esta es una demo, así que no se realiza ninguna llamada real.",
+            "chips": [
+              "¿Cuál es el horario?",
+              "Reservar una visita"
+            ]
+          },
+          "thanks": {
+            "text": "¡Con gusto! ¿Puedo ayudarte con algo más?",
+            "chips": [
+              "Pedir presupuesto",
+              "Reservar una visita"
+            ]
+          },
+          "greeting": {
+            "text": "¡Hola! Soy la recepcionista de NexBuild. Puedo ayudarte con presupuestos, reservas de visita, horarios o una emergencia. ¿Qué necesitas?",
+            "chips": [
+              "Pedir presupuesto",
+              "Reservar una visita",
+              "¿Cuál es el horario?",
+              "Tengo una emergencia"
+            ]
+          },
+          "fallback": {
+            "text": "Soy un asistente con respuestas guionizadas y no entendí del todo. Puedo ayudarte con presupuestos, reservas, horario, zona de servicio o emergencias. Prueba una de estas opciones:",
+            "chips": [
+              "Pedir presupuesto",
+              "Reservar una visita",
+              "¿Cuál es el horario?",
+              "Tengo una emergencia"
+            ]
+          }
+        }
+      },
+      "estimateForm": {
+        "steps": [
+          "Proyecto",
+          "Alcance",
+          "Presupuesto",
+          "Plazos",
+          "Fotos y contacto"
+        ],
+        "stepOf": "Paso {n} de {total}:",
+        "back": "Atrás",
+        "continue": "Continuar",
+        "scoreCta": "Calificar mi proyecto",
+        "projectLegend": "¿Qué vas a construir?",
+        "scopeLegend": "¿Qué tan grande es el alcance?",
+        "details": "¿Algo más que debamos saber?",
+        "optional": "(opcional)",
+        "detailsPlaceholder": "p. ej. casa de los 60, queremos abrir la cocina al salón",
+        "budgetLegend": "¿Con qué rango de presupuesto trabajas?",
+        "timelineLegend": "¿Cuándo quieres empezar?",
+        "photos": "Añadir fotos",
+        "photosHint": "(opcional, hasta 4)",
+        "photosNote": "Las vistas previas se quedan en tu navegador. No se sube nada.",
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "phone": "Móvil para actualizaciones por SMS",
+        "removePhoto": "Quitar foto {name}",
+        "errors": {
+          "project": "Elige un tipo de proyecto para continuar.",
+          "scope": "Elige un alcance para continuar.",
+          "budget": "Elige un rango de presupuesto para continuar.",
+          "timeline": "Elige un plazo para continuar.",
+          "name": "Por favor, escribe tu nombre.",
+          "email": "Por favor, escribe un correo válido."
+        },
+        "resultTitle": "Puntuación de tu proyecto",
+        "outOf": "de 100",
+        "lead": "Cliente {tier}",
+        "hot": "Llamada prioritaria: un estimador te telefoneará en menos de una hora.",
+        "warm": "Un estimador se pondrá en contacto en un día hábil.",
+        "cold": "Te enviaremos una guía de planificación y volveremos a escribirte cuando estés listo.",
+        "why": "Por qué esta puntuación",
+        "triggered": "Desplázate hacia abajo para ver la secuencia de seguimiento que acaba de activarse.",
+        "another": "Empezar otro presupuesto",
+        "projectTypes": [
+          "Remodelación de cocina",
+          "Remodelación de baño",
+          "Ampliación / ADU",
+          "Techos y exterior",
+          "Domótica",
+          "Acondicionamiento comercial"
+        ],
+        "scopes": [
+          {
+            "value": "small",
+            "label": "Pequeño",
+            "hint": "Reparaciones, un solo cuarto"
+          },
+          {
+            "value": "medium",
+            "label": "Mediano",
+            "hint": "Un cuarto completo o dos"
+          },
+          {
+            "value": "large",
+            "label": "Grande",
+            "hint": "Piso completo, ampliación o varias unidades"
+          }
+        ],
+        "budgets": [
+          {
+            "value": "under10",
+            "label": "Menos de $10k"
+          },
+          {
+            "value": "10to30",
+            "label": "$10k – $30k"
+          },
+          {
+            "value": "30to75",
+            "label": "$30k – $75k"
+          },
+          {
+            "value": "75plus",
+            "label": "$75k +"
+          }
+        ],
+        "timelines": [
+          {
+            "value": "asap",
+            "label": "Lo antes posible (en 2 semanas)"
+          },
+          {
+            "value": "1to3",
+            "label": "1 – 3 meses"
+          },
+          {
+            "value": "3to6",
+            "label": "3 – 6 meses"
+          },
+          {
+            "value": "research",
+            "label": "Solo estoy investigando"
+          }
+        ]
+      },
+      "bookingForm": {
+        "title": "Visita gratis al sitio",
+        "chooseDay": "Elige un día",
+        "available": "Horarios disponibles el {day}",
+        "name": "Nombre completo",
+        "email": "Correo electrónico",
+        "confirm": "Confirmar reserva",
+        "confirmed": "Visita confirmada",
+        "booked": "{name}, tu visita está reservada para el {day} a las {slot}. Un jefe de cuadrilla te recibirá en el sitio y se enviaría una confirmación a {email}.",
+        "invites": "Se encolaron invitaciones de calendario para ti y el jefe de cuadrilla (simulado).",
+        "another": "Reservar otro horario",
+        "errSlot": "Primero elige un horario.",
+        "errName": "Por favor, escribe tu nombre.",
+        "errEmail": "Por favor, escribe un correo válido.",
+        "unavailable": " (no disponible)",
+        "aria": "Reservar una visita al sitio"
+      },
+      "followupCopy": {
+        "active": "Secuencia activada para {name}. Los mensajes de abajo son simulados.",
+        "sample": "Secuencia de ejemplo. Envía el formulario de presupuesto para personalizarla.",
+        "sent": "Enviado (simulado)",
+        "scheduled": "Programado",
+        "items": [
+          {
+            "t": "T+0",
+            "ch": "Email",
+            "title": "Correo de confirmación",
+            "body": "Hola {who}, gracias por tu solicitud de {project}. Adjuntamos la puntuación del proyecto y los siguientes pasos."
+          },
+          {
+            "t": "T+5 min",
+            "ch": "SMS",
+            "title": "Mensaje de tu estimador",
+            "body": "NexBuild: ¡Hola {who}! Soy Jordan, tu estimador. ¿Quieres reservar una visita gratis esta semana? Responde SÍ."
+          },
+          {
+            "t": "T+1 day",
+            "ch": "Email",
+            "title": "Correo de recordatorio",
+            "body": "Hola {who}, un recordatorio: elige un horario de visita y llevaremos muestras de materiales para tu {project}."
+          },
+          {
+            "t": "T+3 days",
+            "ch": "SMS",
+            "title": "Seguimiento amable",
+            "body": "NexBuild: ¿Sigues planeando tu {project}, {who}? Responde STOP para darte de baja o LLAMAR y te llamamos."
+          }
+        ]
+      },
+      "receptionistBullets": [
+        "Presupuestos y precios",
+        "Reservar una visita al sitio",
+        "Horario y zona de servicio",
+        "Triaje de emergencias y escalamiento"
+      ],
+      "openFloating": "Abrir el chat flotante"
     },
     "zh": {
-      "nav": ["功能", "智能前台", "报价", "预约", "跟进"],
+      "nav": [
+        "功能",
+        "智能前台",
+        "报价",
+        "预约",
+        "跟进"
+      ],
       "cta": "获取报价",
       "eyebrow": "AI 驱动的总承包商",
       "heroTitle": "您的 24/7 AI 智能前台",
       "heroSub": "NexBuild 接听每一通电话和消息,评估项目、预约现场勘查并持续跟进直至签约。真人施工团队,零漏单。",
       "ctaPrimary": "立即获取报价",
       "ctaSecondary": "与智能前台对话",
-      "features": { "eyebrow": "功能", "title": "永不下班的自动化", "intro": "从第一条消息到最终验收,六大系统支撑每一个 NexBuild 项目。" },
-      "receptionist": { "eyebrow": "AI 智能前台", "title": "随便问,几秒内回复。", "intro": "试试报价、预约、营业时间或紧急情况。本演示使用预设规则,未调用真实 AI 模型。" },
-      "estimate": { "eyebrow": "智能报价", "title": "告诉我们您的项目,即刻评分。", "intro": "五个简单步骤。评分逻辑会评估紧急程度、预算和范围,让合适的团队优先联系您。" },
-      "booking": { "eyebrow": "自动预约", "title": "选个时间,其余交给我们。", "intro": "实时可约时段、即时确认,并为您和施工团队发送日历邀请。" },
-      "followups": { "eyebrow": "自动跟进", "title": "绝不遗漏任何客户", "intro": "在上方提交报价申请,即可看到触发的邮件与短信序列。" },
-      "reviews": { "eyebrow": "客户故事", "title": "业主与物业经理都爱这种速度" },
-      "language": "语言"
+      "features": {
+        "eyebrow": "功能",
+        "title": "永不下班的自动化",
+        "intro": "从第一条消息到最终验收,六大系统支撑每一个 NexBuild 项目。"
+      },
+      "receptionist": {
+        "eyebrow": "AI 智能前台",
+        "title": "随便问,几秒内回复。",
+        "intro": "试试报价、预约、营业时间或紧急情况。本演示使用预设规则,未调用真实 AI 模型。"
+      },
+      "estimate": {
+        "eyebrow": "智能报价",
+        "title": "告诉我们您的项目,即刻评分。",
+        "intro": "五个简单步骤。评分逻辑会评估紧急程度、预算和范围,让合适的团队优先联系您。"
+      },
+      "booking": {
+        "eyebrow": "自动预约",
+        "title": "选个时间,其余交给我们。",
+        "intro": "实时可约时段、即时确认,并为您和施工团队发送日历邀请。"
+      },
+      "followups": {
+        "eyebrow": "自动跟进",
+        "title": "绝不遗漏任何客户",
+        "intro": "在上方提交报价申请,即可看到触发的邮件与短信序列。"
+      },
+      "reviews": {
+        "eyebrow": "客户故事",
+        "title": "业主与物业经理都爱这种速度"
+      },
+      "language": "语言",
+      "chat": {
+        "placeholder": "询问报价、预约或营业时间…",
+        "send": "发送",
+        "typing": "NexBuild 正在输入",
+        "you": "您：",
+        "bot": "NexBuild：",
+        "quickEmpty": "每次回复后会出现快捷选项",
+        "name": "NexBuild 智能前台",
+        "subtitle": "模拟 AI，未调用真实模型",
+        "close": "关闭对话",
+        "logLabel": "与模拟 AI 智能前台的对话",
+        "replies": {
+          "emergency": {
+            "text": "听起来很紧急。如有人员危险，请先拨打 911。我已将此事标记为紧急，并通知值班施工负责人，通常会在 15 分钟内回电话。在安全的前提下，请关闭总水阀或总电源。",
+            "chips": [
+              "预约现场勘查",
+              "转人工"
+            ]
+          },
+          "booking": {
+            "text": "很乐意为您预约免费现场勘查。周一至周五 9:00 至 16:30 有空档。请在下方自动预约区选择时段，您会立即收到确认。",
+            "chips": [
+              "获取报价",
+              "营业时间是？"
+            ]
+          },
+          "estimate": {
+            "text": "大多数项目大约两分钟就能得到初步报价范围。请在下方的智能报价表中填写项目类型、范围、预算和工期，我会进行评分并安排估价师回电。",
+            "chips": [
+              "预约现场勘查",
+              "我有紧急情况"
+            ]
+          },
+          "hours": {
+            "text": "我们的办公室周一至周五 7:00 至 18:00 营业，周六 8:00 至 14:00。我全天候在线，紧急来电由值班负责人全天接听。",
+            "chips": [
+              "预约现场勘查",
+              "服务范围是？"
+            ]
+          },
+          "area": {
+            "text": "NexBuild 服务 Oakridge 大都市区及周围 40 英里范围，承接住宅和轻度商业项目。告诉我您的邮编，我来确认是否在服务范围内。",
+            "chips": [
+              "获取报价",
+              "转人工"
+            ]
+          },
+          "human": {
+            "text": "没问题。我已为前台登记回访请求。工作人员会在办公时间给您电话。这是演示，不会拨出真实电话。",
+            "chips": [
+              "营业时间是？",
+              "预约现场勘查"
+            ]
+          },
+          "thanks": {
+            "text": "不客气！还有什么我可以帮忙的吗？",
+            "chips": [
+              "获取报价",
+              "预约现场勘查"
+            ]
+          },
+          "greeting": {
+            "text": "您好！我是 NexBuild 智能前台。我可以协助报价、预约现场勘查、查询营业时间或处理紧急情况。请问您需要什么？",
+            "chips": [
+              "获取报价",
+              "预约现场勘查",
+              "营业时间是？",
+              "我有紧急情况"
+            ]
+          },
+          "fallback": {
+            "text": "我是按预设规则回复的助手，没有完全理解您的意思。我可以协助报价、预约、营业时间、服务范围或紧急情况。请试试这些选项：",
+            "chips": [
+              "获取报价",
+              "预约现场勘查",
+              "营业时间是？",
+              "我有紧急情况"
+            ]
+          }
+        }
+      },
+      "estimateForm": {
+        "steps": [
+          "项目",
+          "范围",
+          "预算",
+          "工期",
+          "照片与联系方式"
+        ],
+        "stepOf": "第 {n} 步，共 {total} 步：",
+        "back": "上一步",
+        "continue": "继续",
+        "scoreCta": "为项目评分",
+        "projectLegend": "您计划做什么工程？",
+        "scopeLegend": "工程范围有多大？",
+        "details": "还有什么需要我们了解的？",
+        "optional": "（可选）",
+        "detailsPlaceholder": "例如：1960 年代住宅，希望把厨房与客厅打通",
+        "budgetLegend": "您的预算范围是？",
+        "timelineLegend": "您希望何时开工？",
+        "photos": "添加照片",
+        "photosHint": "（可选，最多 4 张）",
+        "photosNote": "预览仅保留在您的浏览器中，不会上传。",
+        "name": "姓名",
+        "email": "电子邮箱",
+        "phone": "用于短信通知的手机号",
+        "removePhoto": "移除照片 {name}",
+        "errors": {
+          "project": "请选择项目类型后再继续。",
+          "scope": "请选择工程范围后再继续。",
+          "budget": "请选择预算范围后再继续。",
+          "timeline": "请选择工期后再继续。",
+          "name": "请输入您的姓名。",
+          "email": "请输入有效的电子邮箱。"
+        },
+        "resultTitle": "您的项目评分",
+        "outOf": "满分 100",
+        "lead": "{tier} 级线索",
+        "hot": "优先回电：估价师将在一小时内致电给您。",
+        "warm": "估价师将在一个工作日内与您联系。",
+        "cold": "我们会先发送规划指南，并在您准备好时再跟进。",
+        "why": "评分依据",
+        "triggered": "向下滚动即可查看本次申请触发的跟进序列。",
+        "another": "再做一份报价",
+        "projectTypes": [
+          "厨房翻新",
+          "卫生间翻新",
+          "扩建 / 附属住宅",
+          "屋顶与外立面",
+          "智能家居改造",
+          "商业装修"
+        ],
+        "scopes": [
+          {
+            "value": "small",
+            "label": "小型",
+            "hint": "维修或单室刷新"
+          },
+          {
+            "value": "medium",
+            "label": "中型",
+            "hint": "整室或两个房间"
+          },
+          {
+            "value": "large",
+            "label": "大型",
+            "hint": "整层、扩建或多单元"
+          }
+        ],
+        "budgets": [
+          {
+            "value": "under10",
+            "label": "1 万美元以下"
+          },
+          {
+            "value": "10to30",
+            "label": "$10k – $30k"
+          },
+          {
+            "value": "30to75",
+            "label": "$30k – $75k"
+          },
+          {
+            "value": "75plus",
+            "label": "$75k +"
+          }
+        ],
+        "timelines": [
+          {
+            "value": "asap",
+            "label": "尽快（两周内）"
+          },
+          {
+            "value": "1to3",
+            "label": "1 – 3 个月"
+          },
+          {
+            "value": "3to6",
+            "label": "3 – 6 个月"
+          },
+          {
+            "value": "research",
+            "label": "只是先了解"
+          }
+        ]
+      },
+      "bookingForm": {
+        "title": "免费现场勘查",
+        "chooseDay": "选择日期",
+        "available": "{day} 的可约时段",
+        "name": "姓名",
+        "email": "电子邮箱",
+        "confirm": "确认预约",
+        "confirmed": "现场勘查已确认",
+        "booked": "{name}，您已预约 {day} {slot}。施工负责人将在现场与您会面，确认信将发送至 {email}。",
+        "invites": "已为您和施工负责人排队发送日历邀请（模拟）。",
+        "another": "预约其他时间",
+        "errSlot": "请先选择一个时段。",
+        "errName": "请输入您的姓名。",
+        "errEmail": "请输入有效的电子邮箱。",
+        "unavailable": "（不可约）",
+        "aria": "预约现场勘查"
+      },
+      "followupCopy": {
+        "active": "已为 {name} 触发跟进序列。以下消息均为模拟。",
+        "sample": "示例序列。提交报价表即可按您的信息定制。",
+        "sent": "已发送（模拟）",
+        "scheduled": "已安排",
+        "items": [
+          {
+            "t": "T+0",
+            "ch": "邮件",
+            "title": "确认邮件",
+            "body": "您好 {who}，感谢您提交{project}申请。项目评分与后续步骤见附件。"
+          },
+          {
+            "t": "T+5 min",
+            "ch": "短信",
+            "title": "估价师短信",
+            "body": "NexBuild：您好 {who}！我是估价师 Jordan。本周方便预约免费现场勘查吗？回复 YES 即可。"
+          },
+          {
+            "t": "T+1 day",
+            "ch": "邮件",
+            "title": "提醒邮件",
+            "body": "您好 {who}，温馨提醒：选一个现场勘查时段，我们会为您的{project}带上材料样品。"
+          },
+          {
+            "t": "T+3 days",
+            "ch": "短信",
+            "title": "友好跟进",
+            "body": "NexBuild：{who}，您还在规划{project}吗？回复 STOP 退订，或回复 CALL 我们给您回电。"
+          }
+        ]
+      },
+      "receptionistBullets": [
+        "报价与价格咨询",
+        "预约现场勘查",
+        "营业时间与服务范围",
+        "紧急分流与升级处理"
+      ],
+      "openFloating": "打开浮动对话窗口"
     }
   },
   "stats": [
-    { "value": "24/7", "label": "Always answering" },
-    { "value": "< 3 sec", "label": "Average reply time" },
-    { "value": "38%", "label": "More booked site visits" }
+    {
+      "value": "24/7",
+      "label": "Always answering"
+    },
+    {
+      "value": "< 3 sec",
+      "label": "Average reply time"
+    },
+    {
+      "value": "38%",
+      "label": "More booked site visits"
+    }
   ],
   "features": [
-    { "icon": "chat", "title": "AI receptionist", "body": "Answers calls, texts and web chats around the clock, in plain language, and routes emergencies straight to an on-call crew lead." },
-    { "icon": "score", "title": "Lead scoring", "body": "Every enquiry is rated Hot, Warm or Cold from budget, timeline and scope, so estimators spend time on the right jobs." },
-    { "icon": "calendar", "title": "Instant booking", "body": "Customers pick a site-visit slot that fits the crew calendar. No phone tag, no double-booking." },
-    { "icon": "send", "title": "Smart follow-ups", "body": "Email and SMS sequences confirm, remind and nudge, and stop the moment the customer replies." },
-    { "icon": "globe", "title": "Multilingual", "body": "English, Spanish and Mandarin conversations out of the box, so every neighbour feels understood." },
-    { "icon": "photo", "title": "Photo-aware scoping", "body": "Upload photos of the space and the estimator sees them before the first call, with scope notes attached." }
+    {
+      "icon": "chat",
+      "title": "AI receptionist",
+      "body": "Answers calls, texts and web chats around the clock, in plain language, and routes emergencies straight to an on-call crew lead."
+    },
+    {
+      "icon": "score",
+      "title": "Lead scoring",
+      "body": "Every enquiry is rated Hot, Warm or Cold from budget, timeline and scope, so estimators spend time on the right jobs."
+    },
+    {
+      "icon": "calendar",
+      "title": "Instant booking",
+      "body": "Customers pick a site-visit slot that fits the crew calendar. No phone tag, no double-booking."
+    },
+    {
+      "icon": "send",
+      "title": "Smart follow-ups",
+      "body": "Email and SMS sequences confirm, remind and nudge, and stop the moment the customer replies."
+    },
+    {
+      "icon": "globe",
+      "title": "Multilingual",
+      "body": "English, Spanish and Mandarin conversations out of the box, so every neighbour feels understood."
+    },
+    {
+      "icon": "photo",
+      "title": "Photo-aware scoping",
+      "body": "Upload photos of the space and the estimator sees them before the first call, with scope notes attached."
+    }
   ],
-  "projectTypes": ["Kitchen remodel", "Bathroom remodel", "Addition / ADU", "Roofing & exterior", "Smart-home retrofit", "Commercial fit-out"],
+  "projectTypes": [
+    "Kitchen remodel",
+    "Bathroom remodel",
+    "Addition / ADU",
+    "Roofing & exterior",
+    "Smart-home retrofit",
+    "Commercial fit-out"
+  ],
   "scopes": [
-    { "value": "small", "label": "Small", "hint": "Repairs, single room refresh" },
-    { "value": "medium", "label": "Medium", "hint": "Full room or two rooms" },
-    { "value": "large", "label": "Large", "hint": "Whole floor, addition or multi-unit" }
+    {
+      "value": "small",
+      "label": "Small",
+      "hint": "Repairs, single room refresh"
+    },
+    {
+      "value": "medium",
+      "label": "Medium",
+      "hint": "Full room or two rooms"
+    },
+    {
+      "value": "large",
+      "label": "Large",
+      "hint": "Whole floor, addition or multi-unit"
+    }
   ],
   "budgets": [
-    { "value": "under10", "label": "Under $10k" },
-    { "value": "10to30", "label": "$10k – $30k" },
-    { "value": "30to75", "label": "$30k – $75k" },
-    { "value": "75plus", "label": "$75k +" }
+    {
+      "value": "under10",
+      "label": "Under $10k"
+    },
+    {
+      "value": "10to30",
+      "label": "$10k – $30k"
+    },
+    {
+      "value": "30to75",
+      "label": "$30k – $75k"
+    },
+    {
+      "value": "75plus",
+      "label": "$75k +"
+    }
   ],
   "timelines": [
-    { "value": "asap", "label": "ASAP (within 2 weeks)" },
-    { "value": "1to3", "label": "1 – 3 months" },
-    { "value": "3to6", "label": "3 – 6 months" },
-    { "value": "research", "label": "Just researching" }
+    {
+      "value": "asap",
+      "label": "ASAP (within 2 weeks)"
+    },
+    {
+      "value": "1to3",
+      "label": "1 – 3 months"
+    },
+    {
+      "value": "3to6",
+      "label": "3 – 6 months"
+    },
+    {
+      "value": "research",
+      "label": "Just researching"
+    }
   ],
   "slots": [
-    { "day": "Mon, Dec 7", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["11:30 AM"] },
-    { "day": "Tue, Dec 8", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["9:00 AM", "2:00 PM"] },
-    { "day": "Wed, Dec 9", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": [] },
-    { "day": "Thu, Dec 10", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["4:30 PM"] },
-    { "day": "Fri, Dec 11", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["9:00 AM", "11:30 AM"] }
+    {
+      "day": "Mon, Dec 7",
+      "times": [
+        "9:00 AM",
+        "11:30 AM",
+        "2:00 PM",
+        "4:30 PM"
+      ],
+      "taken": [
+        "11:30 AM"
+      ]
+    },
+    {
+      "day": "Tue, Dec 8",
+      "times": [
+        "9:00 AM",
+        "11:30 AM",
+        "2:00 PM",
+        "4:30 PM"
+      ],
+      "taken": [
+        "9:00 AM",
+        "2:00 PM"
+      ]
+    },
+    {
+      "day": "Wed, Dec 9",
+      "times": [
+        "9:00 AM",
+        "11:30 AM",
+        "2:00 PM",
+        "4:30 PM"
+      ],
+      "taken": []
+    },
+    {
+      "day": "Thu, Dec 10",
+      "times": [
+        "9:00 AM",
+        "11:30 AM",
+        "2:00 PM",
+        "4:30 PM"
+      ],
+      "taken": [
+        "4:30 PM"
+      ]
+    },
+    {
+      "day": "Fri, Dec 11",
+      "times": [
+        "9:00 AM",
+        "11:30 AM",
+        "2:00 PM",
+        "4:30 PM"
+      ],
+      "taken": [
+        "9:00 AM",
+        "11:30 AM"
+      ]
+    }
   ],
   "testimonials": [
-    { "quote": "I texted at 11 pm about a leaking roof and had a crew lead on the phone before breakfast. The AI got everything right.", "name": "Priya Nair", "role": "Homeowner, Oakridge", "rating": 5 },
-    { "quote": "The estimate scoring is uncanny. Our property team gets a prioritised list and the follow-ups run themselves.", "name": "Daniel Okafor", "role": "Property manager, Lumen Lofts", "rating": 5 },
-    { "quote": "My parents speak Spanish at home and the receptionist handled the whole booking with them. Huge for us.", "name": "Marisol Vega", "role": "Kitchen remodel client", "rating": 5 }
+    {
+      "quote": "I texted at 11 pm about a leaking roof and had a crew lead on the phone before breakfast. The AI got everything right.",
+      "name": "Priya Nair",
+      "role": "Homeowner, Oakridge",
+      "rating": 5
+    },
+    {
+      "quote": "The estimate scoring is uncanny. Our property team gets a prioritised list and the follow-ups run themselves.",
+      "name": "Daniel Okafor",
+      "role": "Property manager, Lumen Lofts",
+      "rating": 5
+    },
+    {
+      "quote": "My parents speak Spanish at home and the receptionist handled the whole booking with them. Huge for us.",
+      "name": "Marisol Vega",
+      "role": "Kitchen remodel client",
+      "rating": 5
+    }
   ],
   "footerLinks": [
-    { "label": "Features", "href": "/ai#features" },
-    { "label": "Receptionist", "href": "/ai#receptionist" },
-    { "label": "Estimate", "href": "/ai#estimate" },
-    { "label": "Booking", "href": "/ai#booking" }
+    {
+      "label": "Features",
+      "href": "/ai#features"
+    },
+    {
+      "label": "Receptionist",
+      "href": "/ai#receptionist"
+    },
+    {
+      "label": "Estimate",
+      "href": "/ai#estimate"
+    },
+    {
+      "label": "Booking",
+      "href": "/ai#booking"
+    }
   ]
 }

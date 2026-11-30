@@ -1,22 +1,23 @@
 import SimulatedBadge from "@/components/shared/SimulatedBadge";
+import data from "@/data/ai.json";
 import type { Submission } from "./EstimateFlow";
+import type { Lang } from "./receptionist";
 
-export default function FollowUps({ submission }: { submission: Submission | null }) {
+export default function FollowUps({ submission, lang = "en" }: { submission: Submission | null; lang?: Lang }) {
+  const t = data.i18n[lang].followupCopy;
   const who = submission?.name.split(" ")[0] || "Alex";
-  const project = submission?.projectType.toLowerCase() || "kitchen remodel";
-  const steps = [
-    { t: "T+0", ch: "Email", title: "Confirmation email", body: `Hi ${who}, thanks for your ${project} request. Your project score and next steps are attached.` },
-    { t: "T+5 min", ch: "SMS", title: "Text from your estimator", body: `NexBuild: Hi ${who}! This is Jordan, your estimator. Want to book a free site visit this week? Reply YES.` },
-    { t: "T+1 day", ch: "Email", title: "Reminder email", body: `Hi ${who}, a quick reminder: pick a site-visit slot and we'll bring material samples for your ${project}.` },
-    { t: "T+3 days", ch: "SMS", title: "Friendly follow-up", body: `NexBuild: Still planning your ${project}, ${who}? Reply STOP to opt out or CALL and we'll ring you.` },
-  ];
+  const typeIdx = submission ? data.projectTypes.indexOf(submission.projectType) : -1;
+  const project = (typeIdx >= 0 ? data.i18n[lang].estimateForm.projectTypes[typeIdx] : submission?.projectType || data.i18n[lang].estimateForm.projectTypes[0]).toLowerCase();
+  const steps = t.items.map((s) => ({
+    ...s,
+    body: s.body.replace(/\{who\}/g, who).replace(/\{project\}/g, project),
+  }));
   const active = !!submission;
+  const status = active ? t.active.replace("{name}", submission!.name) : t.sample;
   return (
     <div className="ai-card p-6 sm:p-8" data-testid="followups">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted" role="status">
-          {active ? `Sequence triggered for ${submission!.name}. Messages shown below are simulated.` : "Sample sequence. Submit the estimate form to personalise it."}
-        </p>
+        <p className="text-sm text-muted" role="status">{status}</p>
         <SimulatedBadge label="Simulated email & SMS" />
       </div>
       <ol className="relative space-y-5 border-l border-border pl-6">
@@ -26,10 +27,10 @@ export default function FollowUps({ submission }: { submission: Submission | nul
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
               <span className="text-accent">{s.t}</span>
               <span className="rounded-full border border-border px-2 py-0.5 text-muted">{s.ch}</span>
-              <span className="text-muted">{active ? "Sent (simulated)" : "Scheduled"}</span>
+              <span className="text-muted">{active ? t.sent : t.scheduled}</span>
             </div>
             <h3 className="mt-1 font-display text-base font-semibold">{s.title}</h3>
-            <p className={`mt-1 max-w-prose break-words rounded-xl border border-border bg-bg px-4 py-3 text-sm text-muted ${s.ch === "SMS" ? "rounded-bl-sm" : ""}`}>{s.body}</p>
+            <p className={`mt-1 max-w-prose break-words rounded-xl border border-border bg-bg px-4 py-3 text-sm text-muted ${s.ch === "SMS" || s.ch === "短信" ? "rounded-bl-sm" : ""}`}>{s.body}</p>
           </li>
         ))}
       </ol>

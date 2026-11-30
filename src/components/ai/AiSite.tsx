@@ -35,13 +35,9 @@ const ICONS: Record<string, React.ReactNode> = {
 export default function AiSite() {
   const [lang, setLang] = useState<Lang>("en");
   const [submission, setSubmission] = useState<Submission | null>(null);
-  const chat = useChat();
   const t = data.i18n[lang];
   const links = data.nav.map((n, i) => ({ label: t.nav[i], href: `/ai#${NAV_IDS[i]}` }));
   const html = LANGS.find((l) => l.code === lang)!.html;
-
-  const openFloating = () => document.querySelector<HTMLButtonElement>('[data-testid="chat-launcher"]')?.click();
-
   return (
     <>
       <SiteHeader
@@ -51,6 +47,25 @@ export default function AiSite() {
         className="!bg-bg/85 backdrop-blur"
         ctaClassName="!rounded-full !bg-gradient-to-r !from-[#22D3EE] !to-[#A78BFA]"
       />
+      <AiBody key={lang} lang={lang} html={html} t={t} submission={submission} onSubmit={setSubmission} onLang={setLang} />
+    </>
+  );
+}
+
+function AiBody({ lang, html, t, submission, onSubmit, onLang }: {
+  lang: Lang;
+  html: string;
+  t: (typeof data.i18n)[Lang];
+  submission: Submission | null;
+  onSubmit: (s: Submission) => void;
+  onLang: (l: Lang) => void;
+}) {
+  const chat = useChat(lang);
+
+  const openFloating = () => document.querySelector<HTMLButtonElement>('[data-testid="chat-launcher"]')?.click();
+
+  return (
+    <>
       <div lang={html}>
         <main>
           {/* HERO */}
@@ -62,7 +77,7 @@ export default function AiSite() {
               <div>
                 <div role="group" aria-label={t.language} className="mb-8 inline-flex items-center gap-1 rounded-full border border-border bg-surface/80 p-1" data-testid="lang-toggle">
                   {LANGS.map((l) => (
-                    <button key={l.code} type="button" aria-pressed={lang === l.code} aria-label={`${l.label}, ${l.name}`} title={l.name} onClick={() => setLang(l.code)} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${lang === l.code ? "bg-gradient-to-r from-[#22D3EE] to-[#A78BFA] text-accent-fg" : "text-muted hover:text-fg"}`}>
+                    <button key={l.code} type="button" aria-pressed={lang === l.code} aria-label={`${l.label}, ${l.name}`} title={l.name} onClick={() => onLang(l.code)} className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${lang === l.code ? "bg-gradient-to-r from-[#22D3EE] to-[#A78BFA] text-accent-fg" : "text-muted hover:text-fg"}`}>
                       {l.label}
                     </button>
                   ))}
@@ -128,13 +143,13 @@ export default function AiSite() {
               <div>
                 <SectionHeading id="receptionist-h" eyebrow={t.receptionist.eyebrow} title={t.receptionist.title} intro={t.receptionist.intro} />
                 <ul className="space-y-3 text-sm text-muted">
-                  {["Estimates and pricing questions", "Booking a site visit", "Opening hours and service area", "Emergency triage and escalation"].map((x) => (
+                  {t.receptionistBullets.map((x) => (
                     <li key={x} className="flex items-center gap-3"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />{x}</li>
                   ))}
                 </ul>
-                <button type="button" onClick={openFloating} className="ai-btn-ghost mt-6">Open the floating chat</button>
+                <button type="button" onClick={openFloating} className="ai-btn-ghost mt-6">{t.openFloating}</button>
               </div>
-              <ChatPanel chat={chat} />
+              <ChatPanel chat={chat} lang={lang} />
             </div>
           </Section>
 
@@ -147,7 +162,7 @@ export default function AiSite() {
                   <Image src={asset("/img/ai/ai-home.jpg")} alt="Modern smart home interior with connected devices" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
                 </div>
               </div>
-              <EstimateFlow onSubmit={setSubmission} />
+              <EstimateFlow onSubmit={onSubmit} lang={lang} />
             </div>
           </Section>
 
@@ -155,7 +170,7 @@ export default function AiSite() {
           <Section id="booking" aria-labelledby="booking-h" className="relative overflow-hidden bg-surface/40">
             <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] [&>*]:min-w-0">
               <SectionHeading id="booking-h" eyebrow={t.booking.eyebrow} title={t.booking.title} intro={t.booking.intro} />
-              <div className="min-w-0"><Booking /></div>
+              <div className="min-w-0"><Booking lang={lang} /></div>
             </div>
           </Section>
 
@@ -163,7 +178,7 @@ export default function AiSite() {
           <Section id="followups" aria-labelledby="followups-h">
             <div className="grid items-start gap-10 lg:grid-cols-[2fr_3fr] [&>*]:min-w-0">
               <SectionHeading id="followups-h" eyebrow={t.followups.eyebrow} title={t.followups.title} intro={t.followups.intro} />
-              <FollowUps submission={submission} />
+              <FollowUps submission={submission} lang={lang} />
             </div>
           </Section>
 
@@ -175,7 +190,7 @@ export default function AiSite() {
         </main>
       </div>
       <SiteFooter brand={data.company} links={data.footerLinks} note="Demo AI features are scripted. No real model or network calls are used." />
-      <ChatLauncher chat={chat} />
+      <ChatLauncher chat={chat} lang={lang} />
     </>
   );
 }

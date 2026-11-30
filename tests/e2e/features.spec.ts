@@ -81,3 +81,85 @@ test("portal: login then approve a change order", async ({ page }) => {
   await approve.click();
   await expect(page.getByText(/approved/i).first()).toBeVisible();
 });
+
+test("commercial: services section and subcontractor registration ID", async ({ page }) => {
+  await page.goto(p("/commercial"));
+  const services = page.locator("#services");
+  await services.scrollIntoViewIfNeeded();
+  await expect(services).toBeVisible();
+  await expect(services.getByRole("heading", { name: /pre-construction/i })).toBeVisible();
+  await expect(services.locator("li")).toHaveCount(6);
+  await page.locator("#contact").scrollIntoViewIfNeeded();
+  await page.getByRole("tab", { name: /subcontractor registration/i }).click();
+  const form = page.getByTestId("sub-form");
+  await form.getByLabel(/company name/i).fill("Harbor Trade Partners");
+  await form.getByLabel(/primary trade/i).selectOption({ index: 1 });
+  await form.getByLabel(/license/i).fill("NY-GC-44021");
+  await form.getByLabel(/insurance/i).selectOption({ index: 1 });
+  await form.getByLabel(/current emr/i).fill("0.72");
+  await form.getByLabel(/union \/ open shop/i).selectOption({ index: 1 });
+  await form.getByLabel(/mbe\/wbe status/i).selectOption({ index: 1 });
+  await form.getByLabel(/bonding capacity/i).fill("5000000");
+  await form.getByLabel(/contact name/i).fill("Jordan Hale");
+  await form.getByLabel(/email/i).fill("jordan@harbor-trade.test");
+  await form.getByLabel(/^phone/i).fill("2125550199");
+  await form.getByRole("button", { name: /submit registration/i }).click();
+  await expect(page.getByTestId("sub-success")).toBeVisible();
+  await expect(page.getByTestId("registration-id")).toHaveText(/IL-SUB-\d{4}-\d{4}/);
+});
+
+test("luxury: kitchen lightbox opens and closes with Escape", async ({ page }) => {
+  await page.goto(p("/luxury"));
+  const gallery = page.getByTestId("kitchen-gallery");
+  await gallery.scrollIntoViewIfNeeded();
+  await gallery.getByRole("button").first().click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute("aria-modal", "true");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
+test("ai: Spanish language switch replies to presupuesto", async ({ page }) => {
+  await page.goto(p("/ai"));
+  await page.getByTestId("lang-toggle").getByRole("button", { name: /ES/ }).click();
+  const input = page.getByTestId("chat-input").first();
+  await input.scrollIntoViewIfNeeded();
+  await input.fill("presupuesto");
+  await input.press("Enter");
+  const log = page.getByTestId("chat-log").first();
+  await expect(log.getByText(/presupuesto/i).last()).toBeVisible({ timeout: 15_000 });
+  await expect(log.locator("[data-role=bot]").last()).toContainText(/presupuesto|formulario|calific/i);
+});
+
+test("portal: notifications panel, mark all read, approve adds a notice", async ({ page }) => {
+  await loginPortal(page);
+  const bell = page.getByTestId("notifications-bell");
+  await expect(bell).toHaveAttribute("aria-label", /notifications, [1-9]\d* unread/i);
+  await bell.click();
+  const panel = page.getByTestId("notifications-panel");
+  await expect(panel).toBeVisible();
+  await page.getByTestId("mark-all-read").click();
+  await expect(bell).toHaveAttribute("aria-label", /notifications, 0 unread/i);
+  const approve = page.getByRole("button", { name: /approve/i }).first();
+  await approve.scrollIntoViewIfNeeded();
+  await approve.click();
+  await expect(bell).toHaveAttribute("aria-label", /notifications, [1-9]\d* unread/i);
+  await bell.click();
+  await expect(page.getByTestId("notifications-panel").getByText(/change order .* approved/i).first()).toBeVisible();
+});
+
+test("portal: sharing a document adds a row", async ({ page }) => {
+  await loginPortal(page);
+  await page.locator("#documents").scrollIntoViewIfNeeded();
+  const before = await page.getByTestId("documents-list").locator("li").count();
+  await page.getByTestId("share-document").setInputFiles({
+    name: "site-note.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("%PDF-1.4 demo"),
+  });
+  await expect(page.getByTestId("documents-list").getByText("site-note.pdf")).toBeVisible();
+  await expect(page.getByText(/shared by you/i).first()).toBeVisible();
+  expect(await page.getByTestId("documents-list").locator("li").count()).toBe(before + 1);
+});
+
