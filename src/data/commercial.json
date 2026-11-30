@@ -1,0 +1,78 @@
+{
+  "brand": "Ironline Builders NYC",
+  "tagline": "Commercial general contractor",
+  "nav": [
+    { "label": "Projects", "href": "/commercial#projects" },
+    { "label": "Portfolio", "href": "/commercial#portfolio" },
+    { "label": "Case studies", "href": "/commercial#case-studies" },
+    { "label": "Clients", "href": "/commercial#clients" },
+    { "label": "Contact", "href": "/commercial#contact" }
+  ],
+  "cta": { "label": "Request a proposal", "href": "/commercial#contact" },
+  "hero": {
+    "eyebrow": "General contracting · Construction management · Design-build",
+    "title": "Building the skyline New York works in.",
+    "text": "Ironline delivers complex commercial projects across the five boroughs on schedule, on budget and with an industry-leading safety record.",
+    "image": "/img/commercial/hero-skyline.jpg",
+    "alt": "Construction cranes rising above the Manhattan skyline at dusk"
+  },
+  "stats": [
+    { "value": "28", "label": "Years building in NYC" },
+    { "value": "14.6M", "label": "Square feet delivered" },
+    { "value": "412", "label": "Projects completed" },
+    { "value": "0.62", "label": "Safety EMR (industry avg 1.00)" }
+  ],
+  "sectors": ["Office", "Healthcare", "Education", "Hospitality", "Industrial"],
+  "projects": [
+    { "id": "p1", "title": "One Meridian Plaza", "sector": "Office", "borough": "Manhattan", "year": 2024, "sqft": "820,000 sq ft", "value": "$410M", "image": "/img/commercial/proj-office.jpg", "alt": "Glass office tower facade reflecting the sky", "summary": "42-storey Class A tower with a column-free trading floor, built over an active subway easement.", "pin": { "x": 53.7, "y": 43.2 } },
+    { "id": "p2", "title": "Hudson Yards Annex", "sector": "Office", "borough": "Manhattan", "year": 2023, "sqft": "310,000 sq ft", "value": "$146M", "image": "/img/commercial/proj-office.jpg", "alt": "Modern office building with glass curtain wall", "summary": "Vertical expansion and full-envelope retrofit of an occupied office building on Manhattan's west side.", "pin": { "x": 49.0, "y": 51.8 } },
+    { "id": "p3", "title": "St. Brendan Medical Pavilion", "sector": "Healthcare", "borough": "Manhattan", "year": 2022, "sqft": "240,000 sq ft", "value": "$188M", "image": "/img/commercial/proj-healthcare.jpg", "alt": "Bright modern hospital pavilion entrance", "summary": "Outpatient surgical center with 18 operating rooms delivered beside a fully operating hospital campus.", "pin": { "x": 44.5, "y": 60.4 } },
+    { "id": "p4", "title": "Bronx Community Health Center", "sector": "Healthcare", "borough": "Bronx", "year": 2024, "sqft": "96,000 sq ft", "value": "$72M", "image": "/img/commercial/proj-healthcare.jpg", "alt": "Community health center exterior with large windows", "summary": "Net-zero-ready clinic and imaging center serving 60,000 residents, finished six weeks early.", "pin": { "x": 74.7, "y": 15.4 } },
+    { "id": "p5", "title": "Queensbridge Academy", "sector": "Education", "borough": "Queens", "year": 2023, "sqft": "180,000 sq ft", "value": "$124M", "image": "/img/commercial/proj-school.jpg", "alt": "Modern school building with brick and glass facade", "summary": "K-12 campus with a rooftop athletic field, completed in two summer shutdown windows.", "pin": { "x": 79.7, "y": 40.4 } },
+    { "id": "p6", "title": "The Harbor Hotel", "sector": "Hospitality", "borough": "Brooklyn", "year": 2024, "sqft": "310,000 sq ft", "value": "$205M", "image": "/img/commercial/proj-hotel.jpg", "alt": "Boutique waterfront hotel lit at twilight", "summary": "280-key waterfront hotel conversion of a landmarked 1920s warehouse, preserving the original timber frame.", "pin": { "x": 57.3, "y": 65.4 } },
+    { "id": "p7", "title": "Red Hook Logistics Hub", "sector": "Industrial", "borough": "Brooklyn", "year": 2022, "sqft": "540,000 sq ft", "value": "$98M", "image": "/img/commercial/proj-warehouse.jpg", "alt": "Large distribution warehouse with loading docks", "summary": "Multi-level last-mile distribution center with rooftop truck ramps and 1.2 MW of solar.", "pin": { "x": 64.0, "y": 72.9 } },
+    { "id": "p8", "title": "Staten Island Fulfilment Campus", "sector": "Industrial", "borough": "Staten Island", "year": 2021, "sqft": "420,000 sq ft", "value": "$84M", "image": "/img/commercial/proj-warehouse.jpg", "alt": "Warehouse campus with truck bays", "summary": "Tilt-up fulfilment campus on a remediated brownfield site, delivered in 11 months.", "pin": { "x": 37.7, "y": 87.9 } }
+  ],
+  "caseStudies": [
+    {
+      "id": "meridian",
+      "title": "One Meridian Plaza",
+      "client": "Meridian Capital Partners",
+      "image": "/img/commercial/proj-office.jpg",
+      "alt": "Glass office tower facade of One Meridian Plaza",
+      "tags": ["Office", "Manhattan", "$410M", "820,000 sq ft"],
+      "challenge": "A 42-storey tower on a constrained midtown lot, directly above an active subway easement, with a hard tenant move-in date and no road closures allowed.",
+      "solution": "Ironline phased steel erection overnight, used a 3D-coordinated BIM model to resolve 1,900 clashes before fabrication, and staged deliveries from an off-site consolidation yard.",
+      "results": ["Delivered 5 weeks ahead of the tenant deadline", "Zero lost-time incidents across 2.1M work hours", "$6.4M returned to the owner in value-engineering savings"]
+    },
+    {
+      "id": "st-brendan",
+      "title": "St. Brendan Medical Pavilion",
+      "client": "St. Brendan Health System",
+      "image": "/img/commercial/proj-healthcare.jpg",
+      "alt": "St. Brendan Medical Pavilion entrance",
+      "tags": ["Healthcare", "Manhattan", "$188M", "240,000 sq ft"],
+      "challenge": "Build 18 operating rooms next to a fully functioning hospital while controlling vibration, dust and infection risk for vulnerable patients.",
+      "solution": "A dedicated infection-control team, real-time vibration and particulate monitoring, and a modular MEP strategy that cut in-hospital tie-ins to four planned outages.",
+      "results": ["Zero infection-control violations", "Opened on the original date with a 98% punch-list close-out in week one", "Achieved LEED Gold certification"]
+    }
+  ],
+  "testimonials": [
+    { "quote": "Ironline treated our deadline as their own. They found savings we hadn't seen and never compromised on safety.", "name": "Elena Marsh", "role": "SVP Development, Meridian Capital Partners" },
+    { "quote": "Building next to live operating rooms is the hardest thing we ask of a contractor. Their team made it routine.", "name": "Dr. Raymond Okafor", "role": "Chief Operating Officer, St. Brendan Health" },
+    { "quote": "Transparent reporting, honest conversations about risk and a super who knew every trade by name.", "name": "Priya Nandakumar", "role": "Director of Capital Projects, Queensbridge Education Trust" }
+  ],
+  "clients": ["Meridian Capital", "St. Brendan Health", "Harbor Hospitality", "Queensbridge Trust", "Atlas Logistics", "Northgate REIT"],
+  "rfp": {
+    "projectTypes": ["Office", "Healthcare", "Education", "Hospitality", "Industrial", "Other"],
+    "budgets": ["Under $5M", "$5M – $25M", "$25M – $100M", "$100M+"]
+  },
+  "sub": {
+    "trades": ["Concrete", "Structural steel", "Mechanical / HVAC", "Electrical", "Plumbing & fire protection", "Curtain wall & glazing", "Interiors & finishes", "Sitework & demolition"]
+  },
+  "contact": {
+    "address": "245 Varick Street, Suite 1800, New York, NY 10014",
+    "phone": "(212) 555-0148",
+    "email": "bids@ironline-demo.test"
+  }
+}

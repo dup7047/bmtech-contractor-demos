@@ -1,0 +1,57 @@
+{
+  "brand": "Marcus Hale",
+  "tagline": "Licensed General Contractor",
+  "license": "Lic. No. GC-204816 (fictional)",
+  "nav": [
+    { "label": "About", "href": "/portfolio#about" },
+    { "label": "Career", "href": "/portfolio#career" },
+    { "label": "Projects", "href": "/portfolio#projects" },
+    { "label": "Credentials", "href": "/portfolio#credentials" },
+    { "label": "References", "href": "/portfolio#references" },
+    { "label": "Contact", "href": "/portfolio#contact" }
+  ],
+  "cta": { "label": "Book a consultation", "href": "/portfolio#booking" },
+  "about": [
+    "I'm a licensed general contractor with twenty-two years of experience delivering residential additions, kitchens, and light commercial fit-outs across the Hudson Valley.",
+    "I stay on site every day of every project. You get one accountable person, a fixed schedule, and a written weekly update, with no surprises on the final invoice.",
+    "My crews are small, my subcontractors are people I've worked with for over a decade, and every job ends with a walkthrough where I won't leave until you're satisfied."
+  ],
+  "facts": [
+    { "value": "22", "label": "Years building" },
+    { "value": "140+", "label": "Projects completed" },
+    { "value": "0", "label": "Liens or claims filed" }
+  ],
+  "timeline": [
+    { "year": "2003", "title": "Apprentice carpenter, Brandt & Sons", "text": "Learned framing, finish carpentry, and jobsite discipline under a third-generation builder." },
+    { "year": "2008", "title": "Site supervisor, Ridgeline Homes", "text": "Ran crews of up to 18 on new-build subdivisions; delivered 40 homes on schedule." },
+    { "year": "2012", "title": "Licensed general contractor", "text": "Passed the state exam and founded Hale Construction (fictional) with a two-person crew." },
+    { "year": "2017", "title": "Light commercial and tenant fit-outs", "text": "Expanded into offices and retail, adding LEED and lead-safe credentials." },
+    { "year": "2023", "title": "140th completed project", "text": "Milestone reached with a full-home addition, finished two weeks ahead of schedule." }
+  ],
+  "projects": [
+    { "image": "/img/portfolio/proj-kitchen.jpg", "title": "Maple Street Kitchen", "category": "Kitchen", "location": "Beacon, NY", "year": 2024, "alt": "Bright renovated kitchen with a large island and open shelving" },
+    { "image": "/img/portfolio/proj-addition.jpg", "title": "Two-Story Family Addition", "category": "Addition", "location": "Cold Spring, NY", "year": 2023, "alt": "Newly built home addition with clean siding and large windows" },
+    { "image": "/img/portfolio/proj-deck.jpg", "title": "Cedar Deck and Pergola", "category": "Outdoor", "location": "Rhinebeck, NY", "year": 2023, "alt": "Cedar deck with built-in seating and a pergola at dusk" },
+    { "image": "/img/portfolio/proj-office.jpg", "title": "Riverside Studio Fit-Out", "category": "Commercial", "location": "Poughkeepsie, NY", "year": 2022, "alt": "Modern open-plan office interior after tenant fit-out" },
+    { "image": "/img/portfolio/hero-home.jpg", "title": "Hillcrest Whole-Home Renovation", "category": "Whole Home", "location": "Garrison, NY", "year": 2022, "alt": "Renovated family home exterior in warm evening light" },
+    { "image": "/img/portfolio/proj-kitchen.jpg", "title": "Orchard Lane Kitchen Refresh", "category": "Kitchen", "location": "Fishkill, NY", "year": 2021, "alt": "Kitchen with refreshed cabinetry, counters, and lighting" }
+  ],
+  "credentials": [
+    { "title": "State General Contractor Licence", "detail": "No. GC-204816 (fictional). Active, unrestricted residential and light commercial.", "year": "Since 2012" },
+    { "title": "OSHA 30-Hour Construction", "detail": "Completion card for construction safety and health, renewed on schedule.", "year": "Renewed 2023" },
+    { "title": "LEED Accredited Professional", "detail": "LEED AP BD+C for green building design and construction practice.", "year": "Since 2018" },
+    { "title": "EPA Lead-Safe Certified", "detail": "Renovator certification for work in pre-1978 homes.", "year": "Renewed 2024" }
+  ],
+  "references": [
+    { "quote": "Marcus finished our addition two weeks early and the quality is better than the architect's drawings. He answered every call.", "name": "Elena Ruiz", "role": "Homeowner, Cold Spring", "extra": "Phone: available on request" },
+    { "quote": "Our studio fit-out had a brutal deadline. Marcus coordinated six trades without a single missed day.", "name": "Daniel Okafor", "role": "Principal, Riverside Studio", "extra": "Phone: available on request" },
+    { "quote": "Honest pricing, tidy site, and he took the time to explain every decision. We've hired him for a second project.", "name": "Priya & Tom Lindqvist", "role": "Homeowners, Beacon", "extra": "Phone: available on request" }
+  ],
+  "contactFields": [
+    { "name": "name", "label": "Full name", "required": true },
+    { "name": "email", "label": "Email", "type": "email", "required": true },
+    { "name": "phone", "label": "Phone", "type": "tel" },
+    { "name": "type", "label": "Project type", "type": "select", "options": ["Kitchen", "Addition", "Outdoor", "Commercial fit-out", "Whole-home renovation", "Other"] },
+    { "name": "message", "label": "Tell me about your project", "type": "textarea", "required": true }
+  ]
+}

@@ -1,0 +1,26 @@
+[data-theme="commercial"] {
+  --bg: #0A1A2F; --fg: #FFFFFF; --muted: #9AA8BB; --accent: #C8A24A; --accent-fg: #0A1A2F; --surface: #1E2D42; --border: #3A4B63;
+  --font-display: 'Archivo', system-ui, sans-serif; --font-body: 'Inter', system-ui, sans-serif;
+}
+[data-theme="commercial"] .kenburns { animation: kenburns 24s ease-in-out infinite alternate; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { [data-theme="commercial"] .kenburns { animation: none; } }
+
+[data-theme="commercial"] { --gold-soft: rgba(200,162,74,.14); --steel: #8A99AD; }
+[data-theme="commercial"] .card-lift { transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+[data-theme="commercial"] .card-lift:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
+[data-theme="commercial"] .img-zoom img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+[data-theme="commercial"] .card-lift:hover .img-zoom img, [data-theme="commercial"] .img-zoom:hover img { transform: scale(1.06); }
+[data-theme="commercial"] .pin { transition: transform .2s ease, background-color .2s ease, opacity .3s ease; }
+[data-theme="commercial"] .pin:not(:disabled):hover { transform: translate(-50%,-50%) scale(1.2); }
+[data-theme="commercial"] .pin[aria-pressed="true"]::after { content: ""; position: absolute; inset: -7px; border-radius: 9999px; border: 2px solid var(--accent); animation: pinpulse 1.8s ease-out infinite; }
+@keyframes pinpulse { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+[data-theme="commercial"] .rise { animation: rise .7s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="commercial"] .card-lift, [data-theme="commercial"] .img-zoom img, [data-theme="commercial"] .pin { transition: none; }
+  [data-theme="commercial"] .card-lift:hover { transform: none; }
+  [data-theme="commercial"] .card-lift:hover .img-zoom img, [data-theme="commercial"] .img-zoom:hover img { transform: none; }
+  [data-theme="commercial"] .pin[aria-pressed="true"]::after { animation: none; }
+  [data-theme="commercial"] .rise { animation: none; }
+}

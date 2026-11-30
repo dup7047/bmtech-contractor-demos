@@ -1,0 +1,111 @@
+{
+  "brand": "NexBuild AI",
+  "company": "NexBuild AI Contracting",
+  "tagline": "Your 24/7 AI receptionist",
+  "nav": [
+    { "label": "Features", "href": "/ai#features" },
+    { "label": "Receptionist", "href": "/ai#receptionist" },
+    { "label": "Estimate", "href": "/ai#estimate" },
+    { "label": "Booking", "href": "/ai#booking" },
+    { "label": "Follow-ups", "href": "/ai#followups" }
+  ],
+  "i18n": {
+    "en": {
+      "nav": ["Features", "Receptionist", "Estimate", "Booking", "Follow-ups"],
+      "cta": "Get an estimate",
+      "eyebrow": "AI-powered general contracting",
+      "heroTitle": "Your 24/7 AI receptionist",
+      "heroSub": "NexBuild answers every call and message, qualifies the project, books the site visit and follows up until the job is won. Real crews, zero missed leads.",
+      "ctaPrimary": "Get an instant estimate",
+      "ctaSecondary": "Chat with the receptionist",
+      "features": { "eyebrow": "Features", "title": "Automation that never clocks out", "intro": "Six systems working behind every NexBuild project, from the first message to the final walkthrough." },
+      "receptionist": { "eyebrow": "AI receptionist", "title": "Ask it anything. It answers in seconds.", "intro": "Try estimates, booking, hours or an emergency. This demo uses scripted rules, so no real AI model is called." },
+      "estimate": { "eyebrow": "Intelligent estimate", "title": "Tell us about your project. We score it instantly.", "intro": "Five quick steps. Our lead-scoring logic rates urgency, budget and scope so the right crew calls you first." },
+      "booking": { "eyebrow": "Automated booking", "title": "Pick a slot. We handle the rest.", "intro": "Live-looking availability, instant confirmation and calendar invites for you and the crew." },
+      "followups": { "eyebrow": "Automated follow-ups", "title": "Nobody falls through the cracks", "intro": "Submit an estimate request above and watch the email and SMS sequence it triggers." },
+      "reviews": { "eyebrow": "Client stories", "title": "Homeowners and managers love the speed" },
+      "language": "Language"
+    },
+    "es": {
+      "nav": ["Funciones", "Recepcionista", "Presupuesto", "Reservas", "Seguimiento"],
+      "cta": "Pedir presupuesto",
+      "eyebrow": "Construcción general impulsada por IA",
+      "heroTitle": "Tu recepcionista de IA 24/7",
+      "heroSub": "NexBuild atiende cada llamada y mensaje, califica el proyecto, agenda la visita y da seguimiento hasta cerrar el trabajo. Cuadrillas reales, cero clientes perdidos.",
+      "ctaPrimary": "Presupuesto instantáneo",
+      "ctaSecondary": "Chatear con la recepcionista",
+      "features": { "eyebrow": "Funciones", "title": "Automatización que nunca descansa", "intro": "Seis sistemas detrás de cada proyecto NexBuild, desde el primer mensaje hasta la entrega final." },
+      "receptionist": { "eyebrow": "Recepcionista de IA", "title": "Pregúntale lo que quieras. Responde en segundos.", "intro": "Prueba presupuestos, reservas, horarios o una emergencia. Esta demo usa reglas guionizadas, sin modelo de IA real." },
+      "estimate": { "eyebrow": "Presupuesto inteligente", "title": "Cuéntanos tu proyecto. Lo puntuamos al instante.", "intro": "Cinco pasos rápidos. Nuestra lógica califica urgencia, presupuesto y alcance para que la cuadrilla adecuada te llame primero." },
+      "booking": { "eyebrow": "Reservas automáticas", "title": "Elige un horario. Nosotros hacemos el resto.", "intro": "Disponibilidad al instante, confirmación inmediata e invitaciones de calendario." },
+      "followups": { "eyebrow": "Seguimiento automático", "title": "Nadie se queda sin respuesta", "intro": "Envía una solicitud de presupuesto arriba y mira la secuencia de correo y SMS que se activa." },
+      "reviews": { "eyebrow": "Historias de clientes", "title": "A propietarios y administradores les encanta la rapidez" },
+      "language": "Idioma"
+    },
+    "zh": {
+      "nav": ["功能", "智能前台", "报价", "预约", "跟进"],
+      "cta": "获取报价",
+      "eyebrow": "AI 驱动的总承包商",
+      "heroTitle": "您的 24/7 AI 智能前台",
+      "heroSub": "NexBuild 接听每一通电话和消息,评估项目、预约现场勘查并持续跟进直至签约。真人施工团队,零漏单。",
+      "ctaPrimary": "立即获取报价",
+      "ctaSecondary": "与智能前台对话",
+      "features": { "eyebrow": "功能", "title": "永不下班的自动化", "intro": "从第一条消息到最终验收,六大系统支撑每一个 NexBuild 项目。" },
+      "receptionist": { "eyebrow": "AI 智能前台", "title": "随便问,几秒内回复。", "intro": "试试报价、预约、营业时间或紧急情况。本演示使用预设规则,未调用真实 AI 模型。" },
+      "estimate": { "eyebrow": "智能报价", "title": "告诉我们您的项目,即刻评分。", "intro": "五个简单步骤。评分逻辑会评估紧急程度、预算和范围,让合适的团队优先联系您。" },
+      "booking": { "eyebrow": "自动预约", "title": "选个时间,其余交给我们。", "intro": "实时可约时段、即时确认,并为您和施工团队发送日历邀请。" },
+      "followups": { "eyebrow": "自动跟进", "title": "绝不遗漏任何客户", "intro": "在上方提交报价申请,即可看到触发的邮件与短信序列。" },
+      "reviews": { "eyebrow": "客户故事", "title": "业主与物业经理都爱这种速度" },
+      "language": "语言"
+    }
+  },
+  "stats": [
+    { "value": "24/7", "label": "Always answering" },
+    { "value": "< 3 sec", "label": "Average reply time" },
+    { "value": "38%", "label": "More booked site visits" }
+  ],
+  "features": [
+    { "icon": "chat", "title": "AI receptionist", "body": "Answers calls, texts and web chats around the clock, in plain language, and routes emergencies straight to an on-call crew lead." },
+    { "icon": "score", "title": "Lead scoring", "body": "Every enquiry is rated Hot, Warm or Cold from budget, timeline and scope, so estimators spend time on the right jobs." },
+    { "icon": "calendar", "title": "Instant booking", "body": "Customers pick a site-visit slot that fits the crew calendar. No phone tag, no double-booking." },
+    { "icon": "send", "title": "Smart follow-ups", "body": "Email and SMS sequences confirm, remind and nudge, and stop the moment the customer replies." },
+    { "icon": "globe", "title": "Multilingual", "body": "English, Spanish and Mandarin conversations out of the box, so every neighbour feels understood." },
+    { "icon": "photo", "title": "Photo-aware scoping", "body": "Upload photos of the space and the estimator sees them before the first call, with scope notes attached." }
+  ],
+  "projectTypes": ["Kitchen remodel", "Bathroom remodel", "Addition / ADU", "Roofing & exterior", "Smart-home retrofit", "Commercial fit-out"],
+  "scopes": [
+    { "value": "small", "label": "Small", "hint": "Repairs, single room refresh" },
+    { "value": "medium", "label": "Medium", "hint": "Full room or two rooms" },
+    { "value": "large", "label": "Large", "hint": "Whole floor, addition or multi-unit" }
+  ],
+  "budgets": [
+    { "value": "under10", "label": "Under $10k" },
+    { "value": "10to30", "label": "$10k – $30k" },
+    { "value": "30to75", "label": "$30k – $75k" },
+    { "value": "75plus", "label": "$75k +" }
+  ],
+  "timelines": [
+    { "value": "asap", "label": "ASAP (within 2 weeks)" },
+    { "value": "1to3", "label": "1 – 3 months" },
+    { "value": "3to6", "label": "3 – 6 months" },
+    { "value": "research", "label": "Just researching" }
+  ],
+  "slots": [
+    { "day": "Mon, Dec 7", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["11:30 AM"] },
+    { "day": "Tue, Dec 8", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["9:00 AM", "2:00 PM"] },
+    { "day": "Wed, Dec 9", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": [] },
+    { "day": "Thu, Dec 10", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["4:30 PM"] },
+    { "day": "Fri, Dec 11", "times": ["9:00 AM", "11:30 AM", "2:00 PM", "4:30 PM"], "taken": ["9:00 AM", "11:30 AM"] }
+  ],
+  "testimonials": [
+    { "quote": "I texted at 11 pm about a leaking roof and had a crew lead on the phone before breakfast. The AI got everything right.", "name": "Priya Nair", "role": "Homeowner, Oakridge", "rating": 5 },
+    { "quote": "The estimate scoring is uncanny. Our property team gets a prioritised list and the follow-ups run themselves.", "name": "Daniel Okafor", "role": "Property manager, Lumen Lofts", "rating": 5 },
+    { "quote": "My parents speak Spanish at home and the receptionist handled the whole booking with them. Huge for us.", "name": "Marisol Vega", "role": "Kitchen remodel client", "rating": 5 }
+  ],
+  "footerLinks": [
+    { "label": "Features", "href": "/ai#features" },
+    { "label": "Receptionist", "href": "/ai#receptionist" },
+    { "label": "Estimate", "href": "/ai#estimate" },
+    { "label": "Booking", "href": "/ai#booking" }
+  ]
+}

@@ -1,0 +1,223 @@
+"use client";
+import Image from "next/image";
+import { useEffect, useId, useRef, useState } from "react";
+import SimulatedBadge from "@/components/shared/SimulatedBadge";
+import data from "@/data/ai.json";
+import { scoreLead, type LeadResult } from "./leadScore";
+
+export type Submission = { name: string; email: string; phone: string; projectType: string; result: LeadResult };
+
+const STEPS = ["Project", "Scope", "Budget", "Timeline", "Photos & contact"];
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const TIER_STYLE: Record<string, string> = {
+  Hot: "text-[#FCA5A5] border-[#FCA5A5]/50 bg-[#7F1D1D]/30",
+  Warm: "text-[#FCD34D] border-[#FCD34D]/50 bg-[#78350F]/30",
+  Cold: "text-[#93C5FD] border-[#93C5FD]/50 bg-[#1E3A8A]/30",
+};
+
+type Photo = { id: number; url: string; name: string };
+
+function Choice({ name, value, label, hint, checked, onChange }: { name: string; value: string; label: string; hint?: string; checked: boolean; onChange: (v: string) => void }) {
+  return (
+    <label className={`flex cursor-pointer flex-col rounded-xl border px-4 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-accent ${checked ? "border-accent bg-accent/10" : "border-border bg-bg hover:border-accent/60"}`}>
+      <input type="radio" className="sr-only" name={name} value={value} checked={checked} onChange={() => onChange(value)} />
+      <span className="text-sm font-semibold">{label}</span>
+      {hint && <span className="text-xs text-muted">{hint}</span>}
+    </label>
+  );
+}
+
+export default function EstimateFlow({ onSubmit }: { onSubmit: (s: Submission) => void }) {
+  const uid = useId();
+  const [step, setStep] = useState(0);
+  const [projectType, setProjectType] = useState("");
+  const [scope, setScope] = useState("");
+  const [details, setDetails] = useState("");
+  const [budget, setBudget] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [error, setError] = useState("");
+  const [result, setResult] = useState<LeadResult | null>(null);
+  const photosRef = useRef<Photo[]>([]);
+  const idRef = useRef(0);
+  useEffect(() => { photosRef.current = photos; }, [photos]);
+  useEffect(() => () => photosRef.current.forEach((p) => URL.revokeObjectURL(p.url)), []);
+
+  const validate = (): string => {
+    if (step === 0 && !projectType) return "Choose a project type to continue.";
+    if (step === 1 && !scope) return "Choose a scope to continue.";
+    if (step === 2 && !budget) return "Choose a budget range to continue.";
+    if (step === 3 && !timeline) return "Choose a timeline to continue.";
+    if (step === 4) {
+      if (!name.trim()) return "Please enter your name.";
+      if (!EMAIL.test(email)) return "Please enter a valid email address.";
+    }
+    return "";
+  };
+
+  const next = (e: React.FormEvent) => {
+    e.preventDefault();
+    const err = validate();
+    setError(err);
+    if (err) return;
+    if (step < STEPS.length - 1) {
+      setStep(step + 1);
+      return;
+    }
+    const r = scoreLead({ projectType, scope, budget, timeline, photos: photos.length, details });
+    setResult(r);
+    onSubmit({ name: name.trim(), email: email.trim(), phone: phone.trim(), projectType, result: r });
+  };
+
+  const addPhotos = (files: FileList | null) => {
+    if (!files) return;
+    const room = 4 - photos.length;
+    const added = Array.from(files)
+      .filter((f) => f.type.startsWith("image/"))
+      .slice(0, room)
+      .map((f) => ({ id: idRef.current++, url: URL.createObjectURL(f), name: f.name }));
+    setPhotos((p) => [...p, ...added]);
+  };
+  const removePhoto = (id: number) => {
+    setPhotos((p) => {
+      const t = p.find((x) => x.id === id);
+      if (t) URL.revokeObjectURL(t.url);
+      return p.filter((x) => x.id !== id);
+    });
+  };
+  const reset = () => {
+    photos.forEach((p) => URL.revokeObjectURL(p.url));
+    setPhotos([]); setResult(null); setStep(0); setProjectType(""); setScope(""); setBudget(""); setTimeline(""); setDetails(""); setName(""); setEmail(""); setPhone(""); setError("");
+  };
+
+  if (result) {
+    const deg = Math.round((result.score / 100) * 360);
+    return (
+      <div className="ai-card ai-rise p-6 sm:p-8" role="status" data-testid="lead-result">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="font-display text-xl font-semibold">Your project score</h3>
+          <SimulatedBadge label="Simulated scoring" />
+        </div>
+        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div className="relative mx-auto h-36 w-36 shrink-0 rounded-full sm:mx-0" style={{ background: `conic-gradient(#22D3EE 0deg, #A78BFA ${deg}deg, #26334D ${deg}deg)` }}>
+            <div className="absolute inset-3 flex flex-col items-center justify-center rounded-full bg-surface">
+              <span className="font-display text-4xl font-bold" data-testid="lead-score">{result.score}</span>
+              <span className="text-xs text-muted">out of 100</span>
+            </div>
+          </div>
+          <div>
+            <p className={`inline-block rounded-full border px-3 py-1 text-sm font-semibold ${TIER_STYLE[result.tier]}`} data-testid="lead-tier">{result.tier} lead</p>
+            <p className="mt-3 text-sm text-muted">
+              {result.tier === "Hot" ? "Priority callback: an estimator will phone you within the hour." : result.tier === "Warm" ? "An estimator will reach out within one business day." : "We'll send a planning guide and check back when you're ready."}
+            </p>
+          </div>
+        </div>
+        <h4 className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">Why this score</h4>
+        <ul className="mt-3 space-y-2 text-sm" data-testid="lead-reasons">
+          {result.reasons.map((r) => (
+            <li key={r} className="flex gap-2"><span aria-hidden="true" className="text-accent">▸</span><span>{r}</span></li>
+          ))}
+        </ul>
+        <p className="mt-6 text-sm text-muted">Scroll down to see the follow-up sequence this request just triggered.</p>
+        <button type="button" onClick={reset} className="ai-btn-ghost mt-4">Start another estimate</button>
+      </div>
+    );
+  }
+
+  const g = (s: string) => `${uid}-${s}`;
+  return (
+    <form onSubmit={next} noValidate className="ai-card p-6 sm:p-8" aria-label="Estimate request" data-testid="estimate-form">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm font-semibold" aria-live="polite">Step {step + 1} of {STEPS.length}: <span className="text-accent">{STEPS[step]}</span></p>
+        <SimulatedBadge label="Simulated, nothing is sent" />
+      </div>
+      <div className="mb-6 flex gap-1.5" aria-hidden="true">
+        {STEPS.map((s, i) => (
+          <span key={s} className={`h-1.5 flex-1 rounded-full transition-colors ${i <= step ? "bg-gradient-to-r from-[#22D3EE] to-[#A78BFA]" : "bg-border"}`} />
+        ))}
+      </div>
+
+      {step === 0 && (
+        <fieldset>
+          <legend className="mb-3 font-display text-lg font-semibold">What are you building?</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {data.projectTypes.map((t) => <Choice key={t} name="projectType" value={t} label={t} checked={projectType === t} onChange={setProjectType} />)}
+          </div>
+        </fieldset>
+      )}
+      {step === 1 && (
+        <fieldset>
+          <legend className="mb-3 font-display text-lg font-semibold">How big is the scope?</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {data.scopes.map((s) => <Choice key={s.value} name="scope" value={s.value} label={s.label} hint={s.hint} checked={scope === s.value} onChange={setScope} />)}
+          </div>
+          <label htmlFor={g("details")} className="mt-5 block text-sm font-medium">Anything else we should know? <span className="text-muted">(optional)</span></label>
+          <textarea id={g("details")} value={details} onChange={(e) => setDetails(e.target.value)} rows={3} className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none" placeholder="e.g. 1960s ranch, want to open the kitchen to the living room" />
+        </fieldset>
+      )}
+      {step === 2 && (
+        <fieldset>
+          <legend className="mb-3 font-display text-lg font-semibold">What budget range are you working with?</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {data.budgets.map((b) => <Choice key={b.value} name="budget" value={b.value} label={b.label} checked={budget === b.value} onChange={setBudget} />)}
+          </div>
+        </fieldset>
+      )}
+      {step === 3 && (
+        <fieldset>
+          <legend className="mb-3 font-display text-lg font-semibold">When do you want to start?</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {data.timelines.map((t) => <Choice key={t.value} name="timeline" value={t.value} label={t.label} checked={timeline === t.value} onChange={setTimeline} />)}
+          </div>
+        </fieldset>
+      )}
+      {step === 4 && (
+        <div className="space-y-5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <label htmlFor={g("photos")} className="font-display text-lg font-semibold">Add photos <span className="text-sm font-normal text-muted">(optional, up to 4)</span></label>
+              <SimulatedBadge label="Simulated upload" />
+            </div>
+            <input id={g("photos")} data-testid="photo-input" type="file" accept="image/*" multiple disabled={photos.length >= 4} onChange={(e) => { addPhotos(e.target.files); e.target.value = ""; }} className="mt-3 block w-full text-sm text-muted file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-2 file:text-sm file:font-semibold file:text-fg hover:file:bg-border" />
+            <p className="mt-1 text-xs text-muted">Previews stay in your browser. Nothing is uploaded.</p>
+            {photos.length > 0 && (
+              <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="photo-previews">
+                {photos.map((p) => (
+                  <li key={p.id} className="relative aspect-square overflow-hidden rounded-xl border border-border">
+                    <Image src={p.url} alt={`Preview of uploaded photo ${p.name}`} fill unoptimized sizes="(min-width: 640px) 120px, 45vw" className="object-cover" />
+                    <button type="button" onClick={() => removePhoto(p.id)} aria-label={`Remove photo ${p.name}`} className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-bg/80 text-fg hover:bg-bg">
+                      <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" /></svg>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor={g("name")} className="block text-sm font-medium">Full name</label>
+              <input id={g("name")} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none" />
+            </div>
+            <div>
+              <label htmlFor={g("email")} className="block text-sm font-medium">Email</label>
+              <input id={g("email")} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none" />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor={g("phone")} className="block text-sm font-medium">Mobile for SMS updates <span className="text-muted">(optional)</span></label>
+              <input id={g("phone")} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm text-fg focus:border-accent focus:outline-none" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      <p role="alert" className="mt-4 min-h-5 text-sm text-[#FCA5A5]">{error}</p>
+      <div className="mt-2 flex flex-wrap justify-between gap-3">
+        <button type="button" onClick={() => { setError(""); setStep(Math.max(0, step - 1)); }} disabled={step === 0} className="ai-btn-ghost disabled:opacity-40">Back</button>
+        <button type="submit" className="ai-btn" data-testid="estimate-next">{step === STEPS.length - 1 ? "Score my project" : "Continue"}</button>
+      </div>
+    </form>
+  );
+}

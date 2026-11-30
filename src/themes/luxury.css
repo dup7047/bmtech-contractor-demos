@@ -1,0 +1,5 @@
+[data-theme="luxury"] {
+  --bg: #F6F1EA; --fg: #1F1A17; --muted: #6B5B4D; --accent: #7A5F30; --accent-fg: #F6F1EA; --surface: #EDE5DA; --border: #D3C7B8;
+  --font-display: 'Cormorant Garamond', Georgia, serif; --font-body: 'Jost', system-ui, sans-serif;
+}
+[data-theme="luxury"] { --champagne: #B89B6A; } /* decorative only (rules, fills), not for text on ivory */

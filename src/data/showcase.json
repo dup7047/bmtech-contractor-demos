@@ -1,0 +1,10 @@
+{
+  "title": "BMTech Contractor Website Showcase",
+  "sites": [
+    { "n": 1, "slug": "portfolio", "href": "/portfolio", "brand": "Marcus Hale, Licensed General Contractor", "identity": "Minimalist professional", "description": "A personal portfolio that lets one contractor's work, credentials and references speak for themselves.", "features": ["Career timeline", "Project gallery", "Certifications", "PDF portfolio", "Consultation booking", "Contact form"] },
+    { "n": 2, "slug": "commercial", "href": "/commercial", "brand": "Ironline Builders NYC", "identity": "Corporate executive", "description": "A cinematic commercial GC site for owners and developers, built around proof of scale and safety.", "features": ["Interactive NYC map", "Filterable portfolio", "Case studies", "RFP form", "Subcontractor prequal", "Stats band"] },
+    { "n": 3, "slug": "luxury", "href": "/luxury", "brand": "Maison Atelier Renovations", "identity": "Luxury architectural", "description": "An editorial, high-end renovation studio site with considered typography and generous space.", "features": ["Before/after slider", "Cost estimator", "Consultation calendar", "Photo upload preview", "Reviews", "Inspiration gallery"] },
+    { "n": 4, "slug": "ai", "href": "/ai", "brand": "NexBuild AI Contracting", "identity": "Modern, technology-driven", "description": "A contractor that never misses a lead: an AI receptionist, smart estimates and automated follow-ups.", "features": ["AI chat receptionist", "Lead scoring", "Auto booking", "Follow-up log", "EN / ES / ZH toggle", "Smart estimate"] },
+    { "n": 5, "slug": "portal", "href": "/portal", "brand": "Forge & Steel Construction", "identity": "Industrial bold", "description": "A heavy-duty marketing site with a client portal for progress, photos, documents and payments.", "features": ["Client login", "Progress tracking", "Daily site photos", "Documents", "Change orders", "Invoices"] }
+  ]
+}
