@@ -24,3 +24,9 @@
   [data-theme="commercial"] .pin[aria-pressed="true"]::after { animation: none; }
   [data-theme="commercial"] .rise { animation: none; }
 }
+
+/* Hero legibility (AA): extra navy scrim under the copy, solid white body text, shorter fade-in so text is never captured/viewed mid-fade. */
+[data-theme="commercial"] section[aria-labelledby="hero-title"]::before { content: ""; position: absolute; inset: 0; z-index: -9; pointer-events: none; background: linear-gradient(to top, rgba(10,26,47,.88) 0%, rgba(10,26,47,.62) 55%, rgba(10,26,47,.35) 100%); }
+[data-theme="commercial"] section[aria-labelledby="hero-title"] p.rise:not(.text-accent) { color: #fff; text-shadow: 0 1px 8px rgba(10,26,47,.7); }
+[data-theme="commercial"] section[aria-labelledby="hero-title"] h1 { color: #fff; text-shadow: 0 2px 14px rgba(10,26,47,.6); }
+[data-theme="commercial"] section[aria-labelledby="hero-title"] .rise { animation-duration: .35s; }
